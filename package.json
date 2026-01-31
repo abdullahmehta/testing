@@ -1,5 +1,5 @@
 {
-  "name": "template_project",
+  "name": "religiosity_and_trust",
   "version": "0.0.1",
   "dependencies": {
     "@slidev/cli": "*",

@@ -9086,8 +9086,8 @@ packages:
   timestamp: 1767886839029
 - pypi: ./
   name: template-project
-  version: 0.1.dev3+gf9e9913d0.d20260131
-  sha256: b55ee0df84baa3524d6e65e80bbff425434a0da1c40fc4576bf19ba7adcace31
+  version: 0.1.dev7+g9907dd4e7
+  sha256: 9c1706d5d673933d02487be88caa312842c31a9023905efff6d31339cf554bc3
   requires_python: ==3.14
   editable: true
 - conda: https://conda.anaconda.org/conda-forge/noarch/terminado-0.18.1-pyh6dadd2b_1.conda
