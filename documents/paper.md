@@ -1,4 +1,4 @@
-# EXAMPLE PROJECT
+# RELIGIOSITY AND TRUST
 
 +++ {"part": "abstract"}
 

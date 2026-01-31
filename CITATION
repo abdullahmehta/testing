@@ -1,6 +1,6 @@
-@Unpublished{DOE2024,
-    Title  = "EXAMPLE PROJECT",
-    Author = "JANE DOE",
+@Unpublished{AM2026,
+    Title  = "RELIGIOSITY AND TRUST",
+    Author = "Abdullah Mehta",
     Year   = "2024",
-    Url    = "https://github.com/opensourceeconomics/econ-project-templates",
+    Url    = "https://github.com/iame-uni-bonn/final-project-abdullahmehta",
 }

@@ -5,22 +5,22 @@ class: text-center
 highlighter: shiki
 lineNumbers: false
 info: |
-  ## EXAMPLE PROJECT
+  ## RELIGIOSITY AND TRUST
   Academic presentation with Slidev
 drawings:
   persist: false
 transition: fade
-title: EXAMPLE PROJECT
+title: RELIGIOSITY AND TRUST
 mdc: true
 defaults:
   layout: center
 ---
 
-# EXAMPLE PROJECT
+# RELIGIOSITY AND TRUST
 
-JANE DOE
+Abdullah Mehta
 
-EXAMPLE UNIVERSITY
+UNIVERSITY OF BONN
 
 ---
 
