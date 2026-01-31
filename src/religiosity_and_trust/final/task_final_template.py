@@ -5,7 +5,6 @@ from pathlib import Path
 import pandas as pd
 import plotly.io as pio
 import pytask
-
 from template_project.config import BLD, DOCUMENTS, SRC, TEMPLATE_GROUPS
 from template_project.final.plot_template import plot_regression_by_age
 
