@@ -8537,6 +8537,12 @@ packages:
   - pkg:pypi/referencing?source=hash-mapping
   size: 51788
   timestamp: 1760379115194
+- pypi: ./
+  name: religiosity-and-trust
+  version: 0.1.dev8+g1f18de5e8
+  sha256: 57337fc9223f283f74e21db39e9bbb7917f06335513946436c0d5e6c236cb1bc
+  requires_python: ==3.14
+  editable: true
 - conda: https://conda.anaconda.org/conda-forge/noarch/requests-2.32.5-pyhcf101f3_1.conda
   sha256: 7813c38b79ae549504b2c57b3f33394cea4f2ad083f0994d2045c2e24cb538c5
   md5: c65df89a0b2e321045a9e01d1337b182
@@ -9084,12 +9090,6 @@ packages:
   purls: []
   size: 155869
   timestamp: 1767886839029
-- pypi: ./
-  name: template-project
-  version: 0.1.dev7+g9907dd4e7
-  sha256: 9c1706d5d673933d02487be88caa312842c31a9023905efff6d31339cf554bc3
-  requires_python: ==3.14
-  editable: true
 - conda: https://conda.anaconda.org/conda-forge/noarch/terminado-0.18.1-pyh6dadd2b_1.conda
   sha256: b375e8df0d5710717c31e7c8e93c025c37fa3504aea325c7a55509f64e5d4340
   md5: e43ca10d61e55d0a8ec5d8c62474ec9e
