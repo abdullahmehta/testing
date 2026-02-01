@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import NamedTuple
 
 import pandas as pd
 
@@ -10,20 +9,31 @@ raw = pd.read_stata(raw_file, convert_categoricals=False)
 metadata = pd.io.stata.StataReader(raw_file)
 
 
-class MissingCodes(NamedTuple):
-    NON_POLITY_RANGE: tuple = (0, -9)
-    NON_POLITY_RELIGIOUS_DENOMINATION_RANGE: tuple = (-1, -9)
-    MIN: int = -9
-    POLITY: int = -9999
+class MissingCodes:
+    NON_POLITY_RANGE = range(0, -10, -1)
+    NON_POLITY_RELIGIOUS_DENOMINATION_RANGE = range(-1, -10, -1)
+    MIN = -9
+    POLITY = -9999
 
 
-class CategoricalRanges(NamedTuple):
-    RELIGIOUS_DENOMINATION_MIN: int = 0
-    RELIGIOUS_DENOMINATION_MAX: int = 9
-    CURRENTLY_RELIGIOUS_MIN: int = 1
-    CURRENTLY_RELIGIOUS_MAX: int = 7
-    ACTIVELY_RELIGIOUS_MIN: int = 1
-    ACTIVELY_RELIGIOUS_MAX: int = 7
+class CategoricalRanges:
+    RELIGIOUS_DENOMINATION_MIN = 0
+    RELIGIOUS_DENOMINATION_MAX = 9
+    RELIGIOUS_PARTICIPATION_MIN = 1
+    RELIGIOUS_PARTICIPATION_MAX = 7
+    ACTIVELY_RELIGIOUS = range(1, 3, 1)
+    NOT_ACTIVELY_RELIGIOUS = range(3, 8, 1)
+    CURRENTLY_RELIGIOUS = range(3, 6, 1)
+    NOT_CURRENTLY_RELIGIOUS = (1, 2, 6, 7)
+
+
+class ReligioNCategories:
+    CHRISTAIN = (1, 2, 3, 8)
+    MUSLIM = (4,)
+    HINDU = (5,)
+    BUDDHIST = (6,)
+    OTHER = (7,)
+    NONE = (9,)
 
 
 # DATA CLEANING FUNCTION
@@ -98,12 +108,12 @@ def convert_religious_denomination_category(series):
         CategoricalRanges.RELIGIOUS_DENOMINATION_MIN,
         CategoricalRanges.RELIGIOUS_DENOMINATION_MAX,
     )
-    sr = series.replace([1, 2, 3, 8], 1)
-    sr = sr.replace([4], 2)
-    sr = sr.replace([5], 3)
-    sr = sr.replace([6], 4)
-    sr = sr.replace([7], 5)
-    sr = sr.replace([9], 6)
+    sr = series.replace(ReligioNCategories.CHRISTAIN, 1)
+    sr = sr.replace(ReligioNCategories.MUSLIM, 2)
+    sr = sr.replace(ReligioNCategories.HINDU, 3)
+    sr = sr.replace(ReligioNCategories.BUDDHIST, 4)
+    sr = sr.replace(ReligioNCategories.OTHER, 5)
+    sr = sr.replace(ReligioNCategories.NONE, 6)
     sr = sr.astype(pd.Int8Dtype()).astype(pd.CategoricalDtype())
     return sr.cat.rename_categories(
         {
@@ -122,11 +132,11 @@ def convert_currently_religious_category(series):
     _fail_if_series_floating_point(series)
     _fail_if_series_outside_categorical_range(
         series,
-        CategoricalRanges.CURRENTLY_RELIGIOUS_MIN,
-        CategoricalRanges.CURRENTLY_RELIGIOUS_MAX,
+        CategoricalRanges.RELIGIOUS_PARTICIPATION_MIN,
+        CategoricalRanges.RELIGIOUS_PARTICIPATION_MAX,
     )
-    sr = series.replace([1, 2, 3, 4, 5], 1)
-    sr = sr.replace([6, 7], 2)
+    sr = series.replace(CategoricalRanges.CURRENTLY_RELIGIOUS, 1)
+    sr = sr.replace(CategoricalRanges.NOT_CURRENTLY_RELIGIOUS, 2)
     sr = sr.astype(pd.Int8Dtype()).astype(pd.CategoricalDtype())
     return sr.cat.rename_categories(
         {1: "Yes", 2: "No"},
@@ -137,11 +147,11 @@ def convert_actively_religious_category(series):
     _fail_if_series_floating_point(series)
     _fail_if_series_outside_categorical_range(
         series,
-        CategoricalRanges.ACTIVELY_RELIGIOUS_MIN,
-        CategoricalRanges.ACTIVELY_RELIGIOUS_MAX,
+        CategoricalRanges.RELIGIOUS_DENOMINATION_MIN,
+        CategoricalRanges.RELIGIOUS_DENOMINATION_MAX,
     )
-    sr = series.replace([1, 2], 1)
-    sr = sr.replace([3, 4, 5, 6, 7], 2)
+    sr = series.replace(CategoricalRanges.ACTIVELY_RELIGIOUS, 1)
+    sr = sr.replace(CategoricalRanges.NOT_ACTIVELY_RELIGIOUS, 2)
     sr = sr.astype(pd.Int8Dtype()).astype(pd.CategoricalDtype())
     return sr.cat.rename_categories(
         {1: "Yes", 2: "No"},
