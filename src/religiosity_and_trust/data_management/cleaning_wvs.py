@@ -151,26 +151,31 @@ def convert_actively_religious_category(series):
 # FAIL FUNCTIONS
 def _fail_if_series_not_numeric(series):
     if not pd.api.types.is_numeric_dtype(series):
-        raise ValueError
+        msg = f"{series.name} is not numeric."
+        raise ValueError(msg)
 
 
 def _fail_if_series_less_than_min(series, minimum):
     if (series[series.notna()] < minimum).any():
-        raise ValueError
+        msg = f"{series.name} has values less than {minimum}."
+        raise ValueError(msg)
 
 
 def _fail_if_series_other_negative_values(series, value, minimum):
     if ((series[series.notna()] < minimum) & (series[series.notna()] != value)).any():
-        raise ValueError
+        msg = f"{series.name} has values less than {minimum} other than {value}."
+        raise ValueError(msg)
 
 
 def _fail_if_series_floating_point(series):
     if pd.api.types.is_float_dtype(series):
-        raise ValueError
+        msg = f"{series.name} is floating point."
+        raise ValueError(msg)
 
 
 def _fail_if_series_outside_categorical_range(series, minimum, maximum):
     if (series[series.notna()] < minimum).any() or (
         series[series.notna()] > maximum
     ).any():
-        raise ValueError
+        msg = f"{series.name} has values outside range {minimum} to {maximum}."
+        raise ValueError(msg)
