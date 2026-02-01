@@ -155,27 +155,58 @@ def _fail_if_series_not_numeric(series):
         raise ValueError(msg)
 
 
-def _fail_if_series_less_than_min(series, minimum):
-    if (series[series.notna()] < minimum).any():
-        msg = f"{series.name} has values less than {minimum}."
-        raise ValueError(msg)
-
-
-def _fail_if_series_other_negative_values(series, value, minimum):
-    if ((series[series.notna()] < minimum) & (series[series.notna()] != value)).any():
-        msg = f"{series.name} has values less than {minimum} other than {value}."
-        raise ValueError(msg)
-
-
 def _fail_if_series_floating_point(series):
     if pd.api.types.is_float_dtype(series):
         msg = f"{series.name} is floating point."
         raise ValueError(msg)
 
 
+def _fail_if_series_less_than_min(series, minimum):
+    invalid_rows = []
+
+    for i, value in enumerate(series):
+        if pd.isna(value):
+            continue
+
+        if value < minimum:
+            invalid_rows.append(i)
+
+    if invalid_rows:
+        report = f"{series.name} has values less than {minimum}:\n"
+        for i in invalid_rows:
+            report += f" Row {i} has value {series.iloc[i]}\n"
+        raise ValueError(report)
+
+
+def _fail_if_series_other_negative_values(series, value, minimum):
+    invalid_rows = []
+
+    for i, v in enumerate(series):
+        if pd.isna(v):
+            continue
+
+        if v < minimum and v != value:
+            invalid_rows.append(i)
+
+    if invalid_rows:
+        report = f"{series.name} has values less than {minimum} other than {value}:\n"
+        for i in invalid_rows:
+            report += f" Row {i} has value {series.iloc[i]}\n"
+        raise ValueError(report)
+
+
 def _fail_if_series_outside_categorical_range(series, minimum, maximum):
-    if (series[series.notna()] < minimum).any() or (
-        series[series.notna()] > maximum
-    ).any():
-        msg = f"{series.name} has values outside range {minimum} to {maximum}."
-        raise ValueError(msg)
+    invalid_rows = []
+
+    for i, value in enumerate(series):
+        if pd.isna(value):
+            continue
+
+        if value < minimum or value > maximum:
+            invalid_rows.append(i)
+
+    if invalid_rows:
+        report = f"{series.name} has values outside range {minimum} to {maximum}:\n"
+        for i in invalid_rows:
+            report += f" Row {i} has value {series.iloc[i]}\n"
+        raise ValueError(report)
