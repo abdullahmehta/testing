@@ -1,4 +1,6 @@
 from pathlib import Path
+from typing import NamedTuple
+
 import pandas as pd
 
 this_dir = Path().cwd().parent
@@ -8,31 +10,31 @@ raw = pd.read_stata(raw_file, convert_categoricals=False)
 metadata = pd.io.stata.StataReader(raw_file)
 
 
-class MissingCodes:
-    NON_POLITY_RANGE = range(0, -10, -1)
-    NON_POLITY_RELIGIOUS_DENOMINATION_RANGE = range(-1, -10, -1)
-    MIN = -9
-    POLITY = -9999
+class MissingCodes(NamedTuple):
+    NON_POLITY_RANGE: range = range(0, -10, -1)
+    NON_POLITY_RELIGIOUS_DENOMINATION_RANGE: range = range(-1, -10, -1)
+    MIN: int = -9
+    POLITY: int = -9999
 
 
-class CategoricalRanges:
-    RELIGIOUS_DENOMINATION_MIN = 0
-    RELIGIOUS_DENOMINATION_MAX = 9
-    RELIGIOUS_PARTICIPATION_MIN = 1
-    RELIGIOUS_PARTICIPATION_MAX = 7
-    ACTIVELY_RELIGIOUS = range(1, 3, 1)
-    NOT_ACTIVELY_RELIGIOUS = range(3, 8, 1)
-    CURRENTLY_RELIGIOUS = range(3, 6, 1)
-    NOT_CURRENTLY_RELIGIOUS = (1, 2, 6, 7)
+class CategoricalRanges(NamedTuple):
+    RELIGIOUS_DENOMINATION_MIN: int = 0
+    RELIGIOUS_DENOMINATION_MAX: int = 9
+    RELIGIOUS_PARTICIPATION_MIN: int = 1
+    RELIGIOUS_PARTICIPATION_MAX: int = 7
+    ACTIVELY_RELIGIOUS: range = range(1, 3, 1)
+    NOT_ACTIVELY_RELIGIOUS: range = range(3, 8, 1)
+    CURRENTLY_RELIGIOUS: range = range(3, 6, 1)
+    NOT_CURRENTLY_RELIGIOUS: tuple = (1, 2, 6, 7)
 
 
-class ReligioNCategories:
-    CHRISTAIN = (1, 2, 3, 8)
-    MUSLIM = (4,)
-    HINDU = (5,)
-    BUDDHIST = (6,)
-    OTHER = (7,)
-    NONE = (9,)
+class ReligionCategories(NamedTuple):
+    CHRISTIAN: tuple = (1, 2, 3, 8)
+    MUSLIM: tuple = (4,)
+    HINDU: tuple = (5,)
+    BUDDHIST: tuple = (6,)
+    OTHER: tuple = (7,)
+    NONE: tuple = (9,)
 
 
 # DATA CLEANING FUNCTION
@@ -74,6 +76,11 @@ def clean_data(raw, metadata):
 
 
 # HELPER FUNCTIONS
+MissingCodes = MissingCodes()
+CategoricalRanges = CategoricalRanges()
+ReligionCategories = ReligionCategories()
+
+
 def clean_missing(series):
     _fail_if_series_not_numeric(series)
     _fail_if_series_less_than_min(series, MissingCodes.MIN)
@@ -107,12 +114,12 @@ def convert_religious_denomination_category(series):
         CategoricalRanges.RELIGIOUS_DENOMINATION_MIN,
         CategoricalRanges.RELIGIOUS_DENOMINATION_MAX,
     )
-    sr = series.replace(ReligioNCategories.CHRISTAIN, 1)
-    sr = sr.replace(ReligioNCategories.MUSLIM, 2)
-    sr = sr.replace(ReligioNCategories.HINDU, 3)
-    sr = sr.replace(ReligioNCategories.BUDDHIST, 4)
-    sr = sr.replace(ReligioNCategories.OTHER, 5)
-    sr = sr.replace(ReligioNCategories.NONE, 6)
+    sr = series.replace(ReligionCategories.CHRISTIAN, 1)
+    sr = sr.replace(ReligionCategories.MUSLIM, 2)
+    sr = sr.replace(ReligionCategories.HINDU, 3)
+    sr = sr.replace(ReligionCategories.BUDDHIST, 4)
+    sr = sr.replace(ReligionCategories.OTHER, 5)
+    sr = sr.replace(ReligionCategories.NONE, 6)
     sr = sr.astype(pd.Int8Dtype()).astype(pd.CategoricalDtype())
     return sr.cat.rename_categories(
         {
