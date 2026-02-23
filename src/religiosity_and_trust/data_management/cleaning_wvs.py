@@ -1,13 +1,6 @@
-from pathlib import Path
 from typing import NamedTuple
 
 import pandas as pd
-
-this_dir = Path().cwd().parent
-
-raw_file = this_dir / "data" / "WVS_Cross-National_Wave_7_stata_v6_0.dta"
-raw = pd.read_stata(raw_file, convert_categoricals=False)
-metadata = pd.io.stata.StataReader(raw_file)
 
 
 class MissingCodes(NamedTuple):
@@ -38,7 +31,7 @@ class ReligionCategories(NamedTuple):
 
 
 # DATA CLEANING FUNCTION
-def clean_data(raw, metadata):
+def clean_wvs_data(raw, metadata):
     df = pd.DataFrame(index=raw.index)
     df["education"] = convert_variables_category_metadata_labels(
         clean_missing(raw["Q275R"]), metadata.value_labels()["Q275R"]

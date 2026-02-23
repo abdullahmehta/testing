@@ -1,10 +1,4 @@
-from pathlib import Path
-
 import pandas as pd
-
-this_dir = Path().cwd().parent
-raw_file = this_dir / "data" / "pew_data.csv"
-raw = pd.read_csv(raw_file)
 
 
 def clean_pew_data(raw):
