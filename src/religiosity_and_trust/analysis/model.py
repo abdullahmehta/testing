@@ -16,6 +16,7 @@ def fit_logit_model(
     data: pd.DataFrame,
     formula: str,
 ) -> BinaryResultsWrapper:
+    data = data.dropna()
     model = smf.logit(formula, data=data)
     return model.fit(cov_type="HC1")
 
