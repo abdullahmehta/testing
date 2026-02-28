@@ -1,14 +1,12 @@
 from typing import NamedTuple
-
+import numpy as np
 import pandas as pd
 
 
 class MissingCodes(NamedTuple):
-    NON_POLITY_RANGE: range = range(0, -10, -1)
-    NON_POLITY_RELIGIOUS_DENOMINATION_RANGE: range = range(-1, -10, -1)
+    GENERAL_RANGE: range = range(0, -10, -1)
+    RELIGIOUS_DENOMINATION_RANGE: range = range(-1, -10, -1)
     MIN: int = -9
-    POLITY: int = -9999
-
 
 class CategoricalRanges(NamedTuple):
     RELIGIOUS_DENOMINATION_MIN: int = 0
@@ -39,29 +37,37 @@ def clean_wvs_data(raw, metadata):
     df["age"] = clean_missing(raw["Q262"]).astype(pd.Int16Dtype())
     df["age_square"] = clean_missing(raw["Q262"]).astype(pd.Int16Dtype()) ** 2
     df["income"] = convert_variables_category_metadata_labels(
-        clean_missing_religious_denomination(raw["Q288R"]),
+        clean_missing(raw["Q288R"]),
         metadata.value_labels()["Q288R"],
     )
     df["health"] = convert_variables_category_metadata_labels(
-        clean_missing_religious_denomination(raw["Q47"]), metadata.value_labels()["Q47"]
+        clean_missing(raw["Q47"]), metadata.value_labels()["Q47"]
     )
     df["gender"] = convert_variables_category_metadata_labels(
-        clean_missing_religious_denomination(raw["Q260"]),
+        clean_missing(raw["Q260"]),
         metadata.value_labels()["Q260"],
     )
-    df["trust"] = convert_variables_category_metadata_labels(
-        clean_missing_religious_denomination(raw["Q57"]), metadata.value_labels()["Q57"]
+    df["trust_most"] = convert_variables_category_metadata_labels(
+        clean_missing(raw["Q57"]), metadata.value_labels()["Q57"]
     )
-    df["religius_demonination"] = convert_religious_denomination_category(
+    df["trust_most_numerical"] = df["trust_most"].cat.codes.replace(-1, np.nan)
+    df["trust_personally"]  = convert_variables_category_metadata_labels(
+        clean_missing(raw["Q60"]), metadata.value_labels()["Q60"]
+    )
+    df["trust_personally_numerical"] = df["trust_personally"].cat.codes
+    df["trust_strangers"] = convert_variables_category_metadata_labels(
+        clean_missing(raw["Q61"]), metadata.value_labels()["Q61"]
+    )
+    df["trust_strangers_numerical"] = df["trust_strangers"].cat.codes
+    df["religious_denomination"] = convert_religious_denomination_category(
         clean_missing_religious_denomination(raw["Q289"])
-    )
-    df["currently_religious"] = convert_currently_religious_category(
-        clean_missing(raw["Q171"])
     )
     df["actively_religious"] = convert_actively_religious_category(
         clean_missing(raw["Q171"])
     )
-    df["polity_score"] = clean_missing_polity(raw["polity"]).astype(pd.Int16Dtype())
+    df["currently_religious"] = convert_currently_religious_category(
+        clean_missing(raw["Q171"])
+    )
     df["country"] = convert_variables_category_metadata_labels(
         clean_missing(raw["C_COW_NUM"]), metadata.value_labels()["C_COW_NU"]
     )
@@ -77,21 +83,15 @@ ReligionCategories = ReligionCategories()
 def clean_missing(series):
     _fail_if_series_not_numeric(series)
     _fail_if_series_less_than_min(series, MissingCodes.MIN)
-    return series.replace([0, *MissingCodes.NON_POLITY_RANGE], pd.NA)
+    return series.replace([0, *MissingCodes.GENERAL_RANGE], pd.NA)
 
 
 def clean_missing_religious_denomination(series):
     _fail_if_series_not_numeric(series)
     _fail_if_series_less_than_min(series, MissingCodes.MIN)
     return series.replace(
-        [*MissingCodes.NON_POLITY_RELIGIOUS_DENOMINATION_RANGE], pd.NA
+        [*MissingCodes.RELIGIOUS_DENOMINATION_RANGE], pd.NA
     )
-
-
-def clean_missing_polity(series):
-    _fail_if_series_not_numeric(series)
-    _fail_if_series_other_negative_values(series, MissingCodes.POLITY, MissingCodes.MIN)
-    return series.replace(MissingCodes.POLITY, pd.NA)
 
 
 def convert_variables_category_metadata_labels(series, labels_dict):
@@ -116,14 +116,28 @@ def convert_religious_denomination_category(series):
     sr = sr.astype(pd.Int8Dtype()).astype(pd.CategoricalDtype())
     return sr.cat.rename_categories(
         {
-            0: "None",
             1: "Christian",
-            2: "Jew ",
-            3: "Muslim  ",
-            4: "Hindu",
-            5: "Buddhist",
-            6: "Other",
+            2: "Muslim",
+            3: "Hindu",
+            4: "Buddhist",
+            5: "Other",
+            6: "None",
         }
+    )
+
+
+def convert_actively_religious_category(series):
+    _fail_if_series_floating_point(series)
+    _fail_if_series_outside_categorical_range(
+        series,
+        CategoricalRanges.RELIGIOUS_PARTICIPATION_MIN,
+        CategoricalRanges.RELIGIOUS_PARTICIPATION_MAX,
+    )
+    sr = series.replace(CategoricalRanges.ACTIVELY_RELIGIOUS, 1)
+    sr = sr.replace(CategoricalRanges.NOT_ACTIVELY_RELIGIOUS, 2)
+    sr = sr.astype(pd.Int8Dtype()).astype(pd.CategoricalDtype())
+    return sr.cat.rename_categories(
+        {1: "Yes", 2: "No"},
     )
 
 
@@ -134,28 +148,12 @@ def convert_currently_religious_category(series):
         CategoricalRanges.RELIGIOUS_PARTICIPATION_MIN,
         CategoricalRanges.RELIGIOUS_PARTICIPATION_MAX,
     )
-    sr = series.replace(CategoricalRanges.CURRENTLY_RELIGIOUS, 1)
-    sr = sr.replace(CategoricalRanges.NOT_CURRENTLY_RELIGIOUS, 2)
+    sr = series.replace(CategoricalRanges.NOT_CURRENTLY_RELIGIOUS, 2)
+    sr = sr.replace(CategoricalRanges.CURRENTLY_RELIGIOUS, 1)
     sr = sr.astype(pd.Int8Dtype()).astype(pd.CategoricalDtype())
     return sr.cat.rename_categories(
         {1: "Yes", 2: "No"},
     )
-
-
-def convert_actively_religious_category(series):
-    _fail_if_series_floating_point(series)
-    _fail_if_series_outside_categorical_range(
-        series,
-        CategoricalRanges.RELIGIOUS_DENOMINATION_MIN,
-        CategoricalRanges.RELIGIOUS_DENOMINATION_MAX,
-    )
-    sr = series.replace(CategoricalRanges.ACTIVELY_RELIGIOUS, 1)
-    sr = sr.replace(CategoricalRanges.NOT_ACTIVELY_RELIGIOUS, 2)
-    sr = sr.astype(pd.Int8Dtype()).astype(pd.CategoricalDtype())
-    return sr.cat.rename_categories(
-        {1: "Yes", 2: "No"},
-    )
-
 
 # FAIL FUNCTIONS
 def _fail_if_series_not_numeric(series):
@@ -185,24 +183,6 @@ def _fail_if_series_less_than_min(series, minimum):
         for i in invalid_rows:
             report += f" Row {i} has value {series.iloc[i]}\n"
         raise ValueError(report)
-
-
-def _fail_if_series_other_negative_values(series, value, minimum):
-    invalid_rows = []
-
-    for i, v in enumerate(series):
-        if pd.isna(v):
-            continue
-
-        if v < minimum and v != value:
-            invalid_rows.append(i)
-
-    if invalid_rows:
-        report = f"{series.name} has values less than {minimum} other than {value}:\n"
-        for i in invalid_rows:
-            report += f" Row {i} has value {series.iloc[i]}\n"
-        raise ValueError(report)
-
 
 def _fail_if_series_outside_categorical_range(series, minimum, maximum):
     invalid_rows = []

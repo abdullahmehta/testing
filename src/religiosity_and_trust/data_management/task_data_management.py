@@ -1,20 +1,23 @@
 from pathlib import Path
+
 import pandas as pd
 
-
 from religiosity_and_trust.config import BLD, SRC
-from religiosity_and_trust.data_management.cleaning_pew import (clean_pew_data,
+from religiosity_and_trust.data_management.cleaning_pew import (
+    clean_pew_data,
 )
-from religiosity_and_trust.data_management.cleaning_wvs import (clean_wvs_data,
+from religiosity_and_trust.data_management.cleaning_wvs import (
+    clean_wvs_data,
 )
-from religiosity_and_trust.data_management.merge import (merge_datasets,
+from religiosity_and_trust.data_management.merge import (
+    merge_datasets,
 )
 
 
 def task_clean_wvs_data(
     script: Path = SRC / "data_management" / "cleaning_wvs.py",
-    data : Path = SRC / "data" / "WVS_Cross-National_Wave_7_stata_v6_0.dta", 
-    produces=BLD / 'data' / "cleaned_wvs_data.pickle",
+    data: Path = SRC / "data" / "WVS_Cross-National_Wave_7_stata_v6_0.dta",
+    produces=BLD / "data" / "cleaned_wvs_data.pickle",
 ):
     """Clean the wvs data set."""
     df = pd.read_stata(data, convert_categoricals=False)
@@ -22,15 +25,17 @@ def task_clean_wvs_data(
     cleaned = clean_wvs_data(df, metadata)
     cleaned.to_pickle(produces)
 
+
 def task_clean_pew_data(
     script: Path = SRC / "data_management" / "cleaning_pew.py",
-    data : Path = SRC / "data" / "pew_data.csv", 
+    data: Path = SRC / "data" / "pew_data.csv",
     produces=BLD / "data" / "cleaned_pew_data.pickle",
 ):
     """Clean the pew data set."""
     df = pd.read_csv(data)
     cleaned = clean_pew_data(df)
     cleaned.to_pickle(produces)
+
 
 def task_merge_datasets(
     script: Path = SRC / "data_management" / "merge.py",
