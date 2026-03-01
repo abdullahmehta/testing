@@ -1,6 +1,5 @@
 """Utilities to create nicely formatted regression tables with Stargazer."""
 
-import pandas as pd
 from stargazer.stargazer import Stargazer
 
 

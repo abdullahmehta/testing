@@ -8,7 +8,6 @@ import pytask
 from religiosity_and_trust.config import BLD, DOCUMENTS, SRC
 from religiosity_and_trust.final.make_tables import make_stargazer
 
-
 SHOW = [
     "C(actively_religious)[T.Yes]",
     "C(currently_religious)[T.Yes]",
