@@ -4,7 +4,7 @@ import pandas as pd
 from stargazer.stargazer import Stargazer
 
 
-def _make_stargazer(models, show, rename):
+def make_stargazer(models, show, rename):
     sg = Stargazer(models)
     sg.covariate_order(show)
     sg.rename_covariates(rename)
