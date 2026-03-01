@@ -97,6 +97,7 @@ scikit-learn = ">=1.8.0,<2"
 religiosity_and_trust = { path = ".", editable = true }
 pdbp = "*"
 tabulate = "*"
+stargazer = ">=0.0.7,<0.0.8"
 
 [tool.pixi.tasks]
 ty = { cmd = "ty check", description = "Check typing" }
