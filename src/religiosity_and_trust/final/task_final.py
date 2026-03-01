@@ -8,7 +8,7 @@ import pytask
 from religiosity_and_trust.config import BLD, DOCUMENTS, SRC
 from religiosity_and_trust.final.make_tables import make_stargazer
 
-SHOW = [
+VARIABLES_TO_SHOW = [
     "C(actively_religious)[T.Yes]",
     "C(currently_religious)[T.Yes]",
     "health[T.Good]",
@@ -23,7 +23,7 @@ SHOW = [
     "C(gender)[T.Female]",
 ]
 
-RENAME = {
+VARIABLES_TO_RENAME = {
     "C(actively_religious)[T.Yes]": "Actively religious (Yes)",
     "C(currently_religious)[T.Yes]": "Currently religious (Yes)",
     "health[T.Good]": "Health (Good)",
@@ -50,8 +50,8 @@ for name in OLS_MODELS:
         script: Path = SRC / "final" / "make_tables.py",
         model_path: Path = model_path,
         produces: Path = produces,
-        show: list[str] = SHOW,
-        rename: dict[str, str] = RENAME,
+        show: list[str] = VARIABLES_TO_SHOW,
+        rename: dict[str, str] = VARIABLES_TO_RENAME,
     ) -> None:
         model = pd.read_pickle(model_path)
         sg = make_stargazer([model], show=show, rename=rename)
@@ -65,8 +65,8 @@ def task_create_logit_table(
     script: Path = SRC / "final" / "make_tables.py",
     model_path: Path = BLD / "estimation_results" / "trust_most_logit.pickle",
     produces: Path = DOCUMENTS / "tables" / "trust_most_logit.tex",
-    show: list[str] = SHOW,
-    rename: dict[str, str] = RENAME,
+    show: list[str] = VARIABLES_TO_SHOW,
+    rename: dict[str, str] = VARIABLES_TO_RENAME,
 ) -> None:
     model = pd.read_pickle(model_path)
     sg = make_stargazer([model], show=show, rename=rename)
