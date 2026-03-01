@@ -8,7 +8,6 @@ import pytask
 from religiosity_and_trust.config import BLD, DOCUMENTS, SRC
 from religiosity_and_trust.final.make_tables import make_stargazer
 
-
 SHOW = [
     "C(actively_religious)[T.Yes]",
     "C(currently_religious)[T.Yes]",
@@ -74,5 +73,3 @@ def task_create_logit_table(
     latex = sg.render_latex()
 
     produces.write_text(latex, encoding="utf-8")
-
-
