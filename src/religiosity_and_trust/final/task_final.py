@@ -8,6 +8,7 @@ import pytask
 from religiosity_and_trust.config import BLD, DOCUMENTS, SRC
 from religiosity_and_trust.final.make_tables import make_stargazer
 
+
 SHOW = [
     "C(actively_religious)[T.Yes]",
     "C(currently_religious)[T.Yes]",
@@ -57,7 +58,6 @@ for name in OLS_MODELS:
         sg = make_stargazer([model], show=show, rename=rename)
         latex = sg.render_latex()
 
-        produces.parent.mkdir(parents=True, exist_ok=True)
         produces.write_text(latex, encoding="utf-8")
 
 
@@ -73,5 +73,6 @@ def task_create_logit_table(
     sg = make_stargazer([model], show=show, rename=rename)
     latex = sg.render_latex()
 
-    produces.parent.mkdir(parents=True, exist_ok=True)
     produces.write_text(latex, encoding="utf-8")
+
+
