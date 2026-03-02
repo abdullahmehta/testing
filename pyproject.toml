@@ -92,6 +92,8 @@ statsmodels = "*"
 ty = "*"
 perl = ">=5.32.1,<5.33"
 scikit-learn = ">=1.8.0,<2"
+matplotlib = ">=3.10.8,<4"
+seaborn = ">=0.13.2,<0.14"
 
 [tool.pixi.pypi-dependencies]
 religiosity_and_trust = { path = ".", editable = true }
