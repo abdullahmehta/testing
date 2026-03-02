@@ -16,3 +16,10 @@ def fit_random_forest(
     model.fit(x, y)
 
     return model
+
+def calculate_feature_importance(model: RandomForestClassifier) -> pd.DataFrame:
+    feature_names = model.feature_names_in_
+    importance = model.feature_importances_
+    importance_df = pd.DataFrame({"feature": feature_names, "importance": importance})
+    importance_df = importance_df.sort_values("importance", ascending=False)
+    return importance_df
