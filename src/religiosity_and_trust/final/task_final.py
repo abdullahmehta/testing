@@ -8,6 +8,7 @@ import pytask
 from religiosity_and_trust.config import BLD, DOCUMENTS, SRC
 from religiosity_and_trust.final.make_tables import make_stargazer
 from religiosity_and_trust.final.plot_figures import plot_feature_importance
+from religiosity_and_trust.final.plot_figures import plot_coef_ci
 
 VARIABLES_TO_SHOW = [
     "C(actively_religious)[T.Yes]",
@@ -84,4 +85,20 @@ def task_plot_random_forest_feature_importance(
     importance_df = pd.read_csv(importance_path)
     fig = plot_feature_importance(importance_df)
     fig.savefig(produces, dpi=300, bbox_inches="tight")
-    
+
+for var in ["C(actively_religious)[T.Yes]", "C(currently_religious)[T.Yes]"]:
+    @pytask.task(id=f"plot_ols_coef_ci_{var}")
+    def task_plot_ols_coef_ci(
+        script: Path = SRC / "final" / "plot_figures.py",
+        model_1_path: Path = BLD / "estimation_results" / "trust_most_ols.pickle",
+        model_2_path: Path = BLD / "estimation_results" / "trust_personally_ols.pickle",
+        model_3_path: Path = BLD / "estimation_results" / "trust_strangers_ols.pickle",
+        var: str = var,
+        produces: Path = DOCUMENTS / "public" / f"{var}_coef_ci.png",
+) -> None:
+        model_1 = pd.read_pickle(model_1_path)
+        model_2 = pd.read_pickle(model_2_path)
+        model_3 = pd.read_pickle(model_3_path)
+
+        fig = plot_coef_ci(model_1, model_2, model_3, var)
+        fig.savefig(produces, dpi=300, bbox_inches="tight")
