@@ -30,7 +30,6 @@ def plot_coef_ci(
     model_2,
     model_3,
     var: str,
-    title: str = "OLS estimates (95% CI)",
 ) -> Figure:
 
     models = [model_1, model_2, model_3]
@@ -43,7 +42,12 @@ def plot_coef_ci(
 
         lo = float(ci.loc[var].iloc[0])
         hi = float(ci.loc[var].iloc[1])
-        label = model.model.endog_names
+        label = (
+        model.model.endog_names
+        .replace("_numerical", "")
+        .replace("_", " ")
+        .title()
+        )
 
         rows.append({"label": label, "coef": coef, "lo": lo, "hi": hi})
 
@@ -65,8 +69,11 @@ def plot_coef_ci(
     ax.set_xticks(list(x))
     ax.set_xticklabels(df["label"])
     ax.set_ylabel("OLS estimates (95% CI)")
-    ax.set_title(title)
     ax.grid(True, axis="y", alpha=0.3)
+    ax.set_title(
+    f"{var.split('C(')[1].split(')')[0].replace('_', ' ').title()} (95% CI)"
+    )
+    
 
     fig.tight_layout()
     return fig
