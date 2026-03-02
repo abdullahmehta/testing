@@ -23,3 +23,50 @@ def plot_feature_importance(importance_df: pd.DataFrame) -> Figure:
     fig.tight_layout()
 
     return fig
+
+
+def plot_coef_ci(
+    model_1,
+    model_2,
+    model_3,
+    var: str,
+    title: str = "OLS estimates (95% CI)",
+) -> Figure:
+
+    models = [model_1, model_2, model_3]
+
+    rows = []
+
+    for model in models:
+        coef = float(model.params[var])
+        ci = model.conf_int(alpha=0.05)
+
+        lo = float(ci.loc[var].iloc[0])
+        hi = float(ci.loc[var].iloc[1])
+        label = model.model.endog_names
+
+        rows.append({"label": label, "coef": coef, "lo": lo, "hi": hi})
+
+    df = pd.DataFrame(rows)
+
+    fig, ax = plt.subplots(figsize=(8, 5))
+    x = range(len(df))
+
+    ax.errorbar(
+        x=list(x),
+        y=df["coef"],
+        yerr=[df["coef"] - df["lo"], df["hi"] - df["coef"]],
+        fmt="o",
+        capsize=6,
+        elinewidth=2,
+    )
+
+    ax.axhline(0, linestyle="--", linewidth=1)
+    ax.set_xticks(list(x))
+    ax.set_xticklabels(df["label"])
+    ax.set_ylabel("OLS estimates (95% CI)")
+    ax.set_title(title)
+    ax.grid(True, axis="y", alpha=0.3)
+
+    fig.tight_layout()
+    return fig
