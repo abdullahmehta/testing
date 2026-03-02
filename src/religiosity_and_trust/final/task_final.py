@@ -7,6 +7,7 @@ import pytask
 
 from religiosity_and_trust.config import BLD, DOCUMENTS, SRC
 from religiosity_and_trust.final.make_tables import make_stargazer
+from religiosity_and_trust.final.plot_figures import plot_feature_importance
 
 VARIABLES_TO_SHOW = [
     "C(actively_religious)[T.Yes]",
@@ -73,3 +74,14 @@ def task_create_logit_table(
     latex = sg.render_latex()
 
     produces.write_text(latex, encoding="utf-8")
+
+@pytask.task(id="plot_random_forest_feature_importance")
+def task_plot_random_forest_feature_importance(
+    script: Path = SRC / "final" / "plot_figures.py",
+    importance_path: Path = BLD / "estimation_results" / "feature_importance_trust_most.csv",
+    produces: Path = DOCUMENTS / "public" / "feature_importance_trust_most.png",
+) -> None:
+    importance_df = pd.read_csv(importance_path)
+    fig = plot_feature_importance(importance_df)
+    fig.savefig(produces, dpi=300, bbox_inches="tight")
+    
