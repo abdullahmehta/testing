@@ -7,7 +7,7 @@ import pytask
 
 from religiosity_and_trust.analysis.logit_model import fit_logit_model
 from religiosity_and_trust.analysis.ols_model import fit_ols_model
-from religiosity_and_trust.analysis.random_forest_model import fit_random_forest
+from religiosity_and_trust.analysis.random_forest_model import calculate_feature_importance, fit_random_forest
 from religiosity_and_trust.config import BLD, SRC
 
 RHS_REGRESSION: str = (
@@ -43,6 +43,7 @@ INDEPENDENT_VARIABLES_RANDOM_FOREST: list[str] = [
     "education_numerical",
     "gender_numerical",
     "country_numerical",
+    "majority_rel_numerical",
 ]
 
 
@@ -96,3 +97,13 @@ def task_fit_random_forest(
     )
 
     pd.to_pickle(model, produces)
+
+@pytask.task(id="feature_importance")
+def task_calculate_feature_importance(
+    script: Path = SRC / "analysis" / "random_forest_model.py",
+    model_path: Path = BLD / "estimation_results" / "random_forest_trust_most.pickle",
+    produces: Path = BLD / "estimation_results" / "feature_importance_trust_most.csv",
+) -> None:
+    model = pd.read_pickle(model_path)
+    importance_df = calculate_feature_importance(model)
+    importance_df.to_csv(produces, index=False)
