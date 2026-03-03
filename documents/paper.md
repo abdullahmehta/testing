@@ -42,7 +42,7 @@ values present in the data set.
 label: tab:summary
 align: center
 ---
-```{include} tables/estimation_results.md
+```{include} tables/ols_results.html
 ```
 
 ````

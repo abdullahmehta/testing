@@ -20,7 +20,7 @@ for fmt, produces in {
         myst_yml: Path = ROOT / "myst.yml",
         refs: Path = DOCUMENTS / "refs.bib",
         figure: Path = DOCUMENTS / "public" / "smoking_by_marital_status.png",
-        table: Path = DOCUMENTS / "tables" / "estimation_results.md",
+        table: Path = DOCUMENTS / "tables" / "ols_results.html",
         produces: Path = produces,
     ) -> None:
         """Compile the paper from MyST Markdown using Jupyter Book 2.0."""
@@ -38,7 +38,7 @@ for fmt, produces in {
 @pytask.task(id="presentation")
 def task_compile_presentation(
     pres_md: Path = DOCUMENTS / "presentation.md",
-    table: Path = DOCUMENTS / "tables" / "estimation_results.md",
+    table: Path = DOCUMENTS / "tables" / "ols_results.html",
     figure: Path = DOCUMENTS / "public" / "smoking_by_marital_status.png",
     produces: Path = ROOT / "presentation.pdf",
 ) -> None:
