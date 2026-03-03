@@ -26,8 +26,8 @@ VARIABLES_TO_SHOW = [
 ]
 
 VARIABLES_TO_RENAME = {
-    "C(actively_religious)[T.Yes]": "Actively religious (Yes)",
-    "C(currently_religious)[T.Yes]": "Currently religious (Yes)",
+    "C(actively_religious)[T.Yes]": "Actively religious",
+    "C(currently_religious)[T.Yes]": "Currently religious",
     "health[T.Good]": "Health (Good)",
     "health[T.Fair]": "Health (Fair)",
     "health[T.Poor]": "Health (Poor)",
@@ -41,40 +41,40 @@ VARIABLES_TO_RENAME = {
 }
 
 
-OLS_MODELS = ["trust_most", "trust_personally", "trust_strangers"]
-
-for name in OLS_MODELS:
-    model_path = BLD / "estimation_results" / f"{name}_ols.pickle"
-    produces = DOCUMENTS / "tables" / f"{name}_ols.tex"
-
-    @pytask.task(id=f"table_{name}_ols")
-    def task_create_ols_table(
-        script: Path = SRC / "final" / "make_tables.py",
-        model_path: Path = model_path,
-        produces: Path = produces,
-        show: list[str] = VARIABLES_TO_SHOW,
-        rename: dict[str, str] = VARIABLES_TO_RENAME,
-    ) -> None:
-        model = pd.read_pickle(model_path)
-        sg = make_stargazer([model], show=show, rename=rename)
-        latex = sg.render_latex()
-
-        produces.write_text(latex, encoding="utf-8")
+@pytask.task(id="table_ols_combined")
+def task_create_ols_table(
+    script: Path = SRC / "final" / "make_tables.py",
+    trust_most: Path = BLD / "estimation_results" / "trust_most_ols.pickle",
+    trust_personally: Path = BLD / "estimation_results" / "trust_personally_ols.pickle",
+    trust_strangers: Path = BLD / "estimation_results" / "trust_strangers_ols.pickle",
+    produces: Path = DOCUMENTS / "tables" / "ols_results.html",
+    show: list[str] = VARIABLES_TO_SHOW,
+    rename: dict[str, str] = VARIABLES_TO_RENAME,
+) -> None:
+    models = [
+        pd.read_pickle(trust_most),
+        pd.read_pickle(trust_personally),
+        pd.read_pickle(trust_strangers),
+    ]
+    sg = make_stargazer(models, show=show, rename=rename)
+    sg.custom_columns(["Trust Most", "Trust Personally", "Trust Strangers"], [1, 1, 1])
+    html = sg.render_html()
+    produces.write_text(html, encoding="utf-8")
 
 
 @pytask.task(id="table_trust_most_logit")
 def task_create_logit_table(
     script: Path = SRC / "final" / "make_tables.py",
     model_path: Path = BLD / "estimation_results" / "trust_most_logit.pickle",
-    produces: Path = DOCUMENTS / "tables" / "trust_most_logit.tex",
+    produces: Path = DOCUMENTS / "tables" / "logit_result.html",
     show: list[str] = VARIABLES_TO_SHOW,
     rename: dict[str, str] = VARIABLES_TO_RENAME,
 ) -> None:
     model = pd.read_pickle(model_path)
     sg = make_stargazer([model], show=show, rename=rename)
-    latex = sg.render_latex()
+    html = sg.render_html()
 
-    produces.write_text(latex, encoding="utf-8")
+    produces.write_text(html, encoding="utf-8")
 
 @pytask.task(id="plot_random_forest_feature_importance")
 def task_plot_random_forest_feature_importance(
