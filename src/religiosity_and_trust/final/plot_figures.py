@@ -1,10 +1,22 @@
+"""Functions for plotting the results of the analyses."""
+
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
 from matplotlib.figure import Figure
+from statsmodels.regression.linear_model import RegressionResultsWrapper
 
 
 def plot_feature_importance(importance_df: pd.DataFrame) -> Figure:
+    """Plots the feature importance from a random forest model.
+
+    Args:
+        importance_df (pd.DataFrame): A DataFrame with features and their importance.
+
+    Returns:
+        Figure: A matplotlib Figure object containing the feature importance plot.
+
+    """
     fig, ax = plt.subplots(figsize=(10, 6))
 
     sns.barplot(
@@ -27,11 +39,23 @@ def plot_feature_importance(importance_df: pd.DataFrame) -> Figure:
 
 
 def plot_coef_ci(
-    model_1,
-    model_2,
-    model_3,
+    model_1: RegressionResultsWrapper,
+    model_2: RegressionResultsWrapper,
+    model_3: RegressionResultsWrapper,
     var: str,
 ) -> Figure:
+    """Plots the coefficient and CI for a variable across three OLS models.
+
+    Args:
+        model_1: The first OLS model.
+        model_2: The second OLS model.
+        model_3: The third OLS model.
+        var (str): The variable for which to plot coefficients and CI.
+
+    Returns:
+        Figure: A matplotlib Figure showing the coefficient and CI.
+
+    """
     models = [model_1, model_2, model_3]
     variable_name = var.split("C(")[1].split(")")[0].replace("_", " ").title()
     rows = []

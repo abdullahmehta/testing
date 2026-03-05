@@ -1,4 +1,4 @@
-"""Tasks creating LaTeX regression tables (OLS + Logit)."""
+"""Tasks creating LaTeX regression tables (OLS + Logit) and figures."""
 
 from pathlib import Path
 

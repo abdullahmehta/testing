@@ -1,3 +1,5 @@
+"""Tasks for cleaning and merging the data sets."""
+
 from pathlib import Path
 
 import pandas as pd
