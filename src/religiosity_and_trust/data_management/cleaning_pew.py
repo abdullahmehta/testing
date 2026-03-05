@@ -1,5 +1,6 @@
-import pandas as pd
 import numpy as np
+import pandas as pd
+
 
 def clean_pew_data(raw):
     df = pd.DataFrame(index=raw.index)
@@ -30,7 +31,7 @@ def clean_pew_data(raw):
             ]
         ].idxmax(axis=1)
     )
-    df['majority_rel_numerical'] = df['majority_rel'].cat.codes.replace(-1, np.nan)
+    df["majority_rel_numerical"] = df["majority_rel"].cat.codes.replace(-1, np.nan)
     return df
 
 

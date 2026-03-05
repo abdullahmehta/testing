@@ -7,7 +7,10 @@ import pytask
 
 from religiosity_and_trust.analysis.logit_model import fit_logit_model
 from religiosity_and_trust.analysis.ols_model import fit_ols_model
-from religiosity_and_trust.analysis.random_forest_model import calculate_feature_importance, fit_random_forest
+from religiosity_and_trust.analysis.random_forest_model import (
+    calculate_feature_importance,
+    fit_random_forest,
+)
 from religiosity_and_trust.config import BLD, SRC
 
 RHS_REGRESSION: str = (
@@ -97,6 +100,7 @@ def task_fit_random_forest(
     )
 
     pd.to_pickle(model, produces)
+
 
 @pytask.task(id="feature_importance")
 def task_calculate_feature_importance(

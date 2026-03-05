@@ -17,6 +17,7 @@ def fit_random_forest(
 
     return model
 
+
 def calculate_feature_importance(model: RandomForestClassifier) -> pd.DataFrame:
     feature_names = model.feature_names_in_
     importance = model.feature_importances_

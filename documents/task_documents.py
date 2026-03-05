@@ -20,7 +20,9 @@ for fmt, produces in {
         myst_yml: Path = ROOT / "myst.yml",
         refs: Path = DOCUMENTS / "refs.bib",
         figure_actively: Path = DOCUMENTS / "public" / "actively_religious_coef_ci.png",
-        figure_currently: Path = DOCUMENTS / "public" / "currently_religious_coef_ci.png",
+        figure_currently: Path = DOCUMENTS
+        / "public"
+        / "currently_religious_coef_ci.png",
         figure_rf: Path = DOCUMENTS / "public" / "feature_importance_trust_most.png",
         table_ols: Path = DOCUMENTS / "tables" / "ols_results.html",
         table_logit: Path = DOCUMENTS / "tables" / "logit_result.html",
