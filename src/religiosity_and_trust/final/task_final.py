@@ -94,7 +94,7 @@ for var in ["C(actively_religious)[T.Yes]", "C(currently_religious)[T.Yes]"]:
         model_2_path: Path = BLD / "estimation_results" / "trust_personally_ols.pickle",
         model_3_path: Path = BLD / "estimation_results" / "trust_strangers_ols.pickle",
         var: str = var,
-        produces: Path = DOCUMENTS / "public" / f"{var}_coef_ci.png",
+        produces: Path = DOCUMENTS / "public" / f"{var.split('(')[1].split(')')[0]}_coef_ci.png",
 ) -> None:
         model_1 = pd.read_pickle(model_1_path)
         model_2 = pd.read_pickle(model_2_path)
