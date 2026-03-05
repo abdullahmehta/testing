@@ -12,7 +12,7 @@ def fit_random_forest(
     x = data[predictors]
     y = data[outcome]
 
-    model = RandomForestClassifier(n_estimators=50, random_state=42)
+    model = RandomForestClassifier(n_estimators=100, random_state=42)
     model.fit(x, y)
 
     return model
