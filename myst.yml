@@ -8,8 +8,8 @@ project:
   authors:
     - name: Abdullah Mehta
       affiliations: [UNIVERSITY OF BONN]
-      email: janedoe@example-university.de
-  keywords: [economics, reproducible research]
+      email: abdullahmehta00@gmail.com
+  keywords: [economics, religiosity, trust]
   toc:
     - file: documents/paper.md
   exports:

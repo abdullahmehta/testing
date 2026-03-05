@@ -9954,8 +9954,8 @@ packages:
   timestamp: 1760379115194
 - pypi: ./
   name: religiosity-and-trust
-  version: 0.1.dev43+g7bf1c5871.d20260302
-  sha256: cb66d9672c0cb531491d75db0a9c62fe6bc89f8558b6dd47ede4891eaf0a0524
+  version: 0.1.dev50+g3a2ddd025.d20260305
+  sha256: d48305d2a7181aaf780bd3845c9326b880e3e33c3ce4f2b0e162a21a9c79507c
   requires_python: ==3.14
   editable: true
 - conda: https://conda.anaconda.org/conda-forge/noarch/requests-2.32.5-pyhcf101f3_1.conda

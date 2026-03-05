@@ -8,7 +8,8 @@ description = "Template for reproducible research projects in economics"
 requires-python = "==3.14"
 dynamic = [ "version" ]
 keywords = [
-  "Reproducible Research",
+  "Religiosity",
+  "Trust",
   "Economics",
 ]
 classifiers = [
