@@ -19,11 +19,13 @@ for fmt, produces in {
         paper_md: Path = DOCUMENTS / "paper.md",
         myst_yml: Path = ROOT / "myst.yml",
         refs: Path = DOCUMENTS / "refs.bib",
-        figure: Path = DOCUMENTS / "public" / "smoking_by_marital_status.png",
-        table: Path = DOCUMENTS / "tables" / "ols_results.html",
+        figure_actively: Path = DOCUMENTS / "public" / "actively_religious_coef_ci.png",
+        figure_currently: Path = DOCUMENTS / "public" / "currently_religious_coef_ci.png",
+        figure_rf: Path = DOCUMENTS / "public" / "feature_importance_trust_most.png",
+        table_ols: Path = DOCUMENTS / "tables" / "ols_results.html",
+        table_logit: Path = DOCUMENTS / "tables" / "logit_result.html",
         produces: Path = produces,
     ) -> None:
-        """Compile the paper from MyST Markdown using Jupyter Book 2.0."""
         fmt = produces.suffix.lstrip(".")
         subprocess.run(
             ("jupyter", "book", "build", f"--{fmt}"),
