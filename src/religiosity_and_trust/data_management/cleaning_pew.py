@@ -54,6 +54,7 @@ def remove_commas_from_number(series: pd.Series) -> pd.Series:
 
 def rename_countries(series: pd.Series) -> pd.Series:
     """Renames countries in a series."""
+    _fail_if_series_not_string(series)
     return series.replace(
         {
             "United Kingdom": "Great Britain",
