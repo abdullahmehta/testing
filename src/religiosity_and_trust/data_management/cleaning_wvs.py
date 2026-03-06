@@ -25,11 +25,12 @@ class CategoricalRanges(NamedTuple):
 
 class ReligionCategories(NamedTuple):
     CHRISTIAN: tuple = (1, 2, 3, 8)
-    MUSLIM: tuple = (4,)
-    HINDU: tuple = (5,)
-    BUDDHIST: tuple = (6,)
-    OTHER: tuple = (7,)
-    NONE: tuple = (9,)
+    JEWISH: tuple = (4,)
+    MUSLIM: tuple = (5,)
+    HINDU: tuple = (6,)
+    BUDDHIST: tuple = (7,)
+    OTHER: tuple = (9,)
+    NONE: tuple = (0,)
 
 
 # DATA CLEANING FUNCTION
@@ -132,6 +133,7 @@ def convert_variables_category_metadata_labels(
     series: pd.Series, labels_dict: dict
 ) -> pd.Series:
     """Converts a numeric series to a categorical series using metadata labels."""
+    _fail_if_series_not_numeric(series)
     _fail_if_series_floating_point(series)
     sr = series.astype(pd.Int16Dtype()).astype(pd.CategoricalDtype())
     return sr.cat.rename_categories(labels_dict)
@@ -139,6 +141,7 @@ def convert_variables_category_metadata_labels(
 
 def convert_religious_denomination_category(series: pd.Series) -> pd.Series:
     """Converts the religious denomination numeric series to a categorical series."""
+    _fail_if_series_not_numeric(series)
     _fail_if_series_floating_point(series)
     _fail_if_series_outside_categorical_range(
         series,
@@ -146,26 +149,29 @@ def convert_religious_denomination_category(series: pd.Series) -> pd.Series:
         CATEGORICAL_RANGES.RELIGIOUS_DENOMINATION_MAX,
     )
     sr = series.replace(RELIGION_CATEGORIES.CHRISTIAN, 1)
-    sr = sr.replace(RELIGION_CATEGORIES.MUSLIM, 2)
-    sr = sr.replace(RELIGION_CATEGORIES.HINDU, 3)
-    sr = sr.replace(RELIGION_CATEGORIES.BUDDHIST, 4)
-    sr = sr.replace(RELIGION_CATEGORIES.OTHER, 5)
-    sr = sr.replace(RELIGION_CATEGORIES.NONE, 6)
+    sr = sr.replace(RELIGION_CATEGORIES.JEWISH, 2)
+    sr = sr.replace(RELIGION_CATEGORIES.MUSLIM, 3)
+    sr = sr.replace(RELIGION_CATEGORIES.HINDU,4)
+    sr = sr.replace(RELIGION_CATEGORIES.BUDDHIST, 5)
+    sr = sr.replace(RELIGION_CATEGORIES.OTHER, 6)
+    sr = sr.replace(RELIGION_CATEGORIES.NONE, 7)
     sr = sr.astype(pd.Int8Dtype()).astype(pd.CategoricalDtype())
     return sr.cat.rename_categories(
         {
             1: "Christian",
-            2: "Muslim",
-            3: "Hindu",
-            4: "Buddhist",
-            5: "Other",
-            6: "None",
+            2: "Jewish",
+            3: "Muslim",
+            4: "Hindu",
+            5: "Buddhist",
+            6: "Other",
+            7: "None",
         }
     )
 
 
 def convert_actively_religious_category(series: pd.Series) -> pd.Series:
     """Converts the actively religious numeric series to a categorical series."""
+    _fail_if_series_not_numeric(series) 
     _fail_if_series_floating_point(series)
     _fail_if_series_outside_categorical_range(
         series,
@@ -182,6 +188,7 @@ def convert_actively_religious_category(series: pd.Series) -> pd.Series:
 
 def convert_currently_religious_category(series: pd.Series) -> pd.Series:
     """'Converts the currently religious numeric series to a categorical series."""
+    _fail_if_series_not_numeric(series)
     _fail_if_series_floating_point(series)
     _fail_if_series_outside_categorical_range(
         series,
