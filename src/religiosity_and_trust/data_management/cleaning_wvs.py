@@ -119,14 +119,14 @@ def clean_missing(series: pd.Series) -> pd.Series:
     """Cleans missing values in a numeric series."""
     _fail_if_series_not_numeric(series)
     _fail_if_series_less_than_min(series, MISSING_CODES.MIN)
-    return series.replace([0, *MISSING_CODES.GENERAL_RANGE], pd.NA)
+    return series.replace([0, *MISSING_CODES.GENERAL_RANGE], pd.NA).astype(pd.Int16Dtype())
 
 
 def clean_missing_religious_denomination(series: pd.Series) -> pd.Series:
     """Cleans missing values in the religious denomination series."""
     _fail_if_series_not_numeric(series)
     _fail_if_series_less_than_min(series, MISSING_CODES.MIN)
-    return series.replace([*MISSING_CODES.RELIGIOUS_DENOMINATION_RANGE], pd.NA)
+    return series.replace([*MISSING_CODES.RELIGIOUS_DENOMINATION_RANGE], pd.NA).astype(pd.Int16Dtype())
 
 
 def convert_variables_category_metadata_labels(

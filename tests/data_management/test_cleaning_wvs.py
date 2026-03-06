@@ -91,7 +91,7 @@ def test_clean_missing_religious_denomination_invalid_data(data):
     ],
 )
 def test_convert_variables_category_metadata_labels_invalid_data(data, metadata_labels):
-    with pytest.raises(ValueError, match=r"is not numeric|is floating point"):
+    with pytest.raises(ValueError, match=r"is floating point|is not numeric"):
         convert_variables_category_metadata_labels(pd.Series(data), metadata_labels)
 
 
