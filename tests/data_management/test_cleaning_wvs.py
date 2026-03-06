@@ -90,7 +90,9 @@ def test_clean_missing_religious_denomination_invalid_data(data: list) -> None:
         ([1, "abc", 3], {1: "Low", 2: "Medium", 3: "High"}),
     ],
 )
-def test_convert_variables_category_metadata_labels_invalid_data(data: list, metadata_labels: dict) -> None:
+def test_convert_variables_category_metadata_labels_invalid_data(
+    data: list, metadata_labels: dict
+) -> None:
     with pytest.raises(ValueError, match=r"is floating point|is not numeric"):
         convert_variables_category_metadata_labels(pd.Series(data), metadata_labels)
 
