@@ -22,10 +22,10 @@ as well as the
 [Pew Research Center website](https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/).
 Led by a team of international scholars, the WVS questionnaire is designed to gain
 insight into prevalent beliefs, values, and attitudes, as well as their changes over
-time and across societies. The base dataset consists of 433,181 individual-level
-observations spread across 106 countries - covering about 90% of the world's population.
+time and across societies. The base dataset consists of 97,220 individual-level
+observations spread across 66 countries.
 The Pew Research's dataset is used in addition to the WVS to gain metrics on
-country-level religion demographic. While the regression utilizes individual-level
+country-level religion demographic for the year 2020. While the regression utilizes individual-level
 responses from the WVS to estimate the effect of religiosity on trust, the random forest
 algorithm also takes into account country-level religiosity using the Pew dataset.
 
@@ -140,7 +140,7 @@ align: center
 As an additional analysis, a random forest algorithm with 100 trees is used to determine
 which features from amongst the predictors we used is most important in determining
 `Trust Most`. For this, we also include the dominant country religion as a variable,
-titled `majority_rel_numerical`. The results are presented in
+titled `majority_rel_numerical`, as well as the religious denomination variable in the WVS, titled `religious_denomination_numerical`. The results are presented in
 {ref}`fig:feature_importance`, and showcase that the country one resides in as well as
 their age are most important in determining trust.
 

@@ -47,6 +47,7 @@ INDEPENDENT_VARIABLES_RANDOM_FOREST: list[str] = [
     "gender_numerical",
     "country_numerical",
     "majority_rel_numerical",
+    "religious_denomination_numerical",
 ]
 
 
