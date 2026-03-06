@@ -72,13 +72,13 @@ def test_convert_currently_religious_category():
     "data", [[0, 2, 1, 3, 2, 4, -10], [1, "abc", 3, "def", 5, 6, 7]]
 )
 def test_clean_missing_invalid_data(data):
-    with pytest.raises(ValueError, match=r"is not numeric|is less than a minimum"):
+    with pytest.raises(ValueError, match=r"is not numeric|has values less than"):
         clean_missing(pd.Series(data))
 
 
 @pytest.mark.parametrize("data", [[0, 1, 3, 2, 4, -10], [1, "abc", 3, "def", 5, 6, 7]])
 def test_clean_missing_religious_denomination_invalid_data(data):
-    with pytest.raises(ValueError, match=r"is not numeric|is less than a minimum"):
+    with pytest.raises(ValueError, match=r"is not numeric|has values less than"):
         clean_missing_religious_denomination(pd.Series(data))
 
 
@@ -91,7 +91,7 @@ def test_clean_missing_religious_denomination_invalid_data(data):
     ],
 )
 def test_convert_variables_category_metadata_labels_invalid_data(data, metadata_labels):
-    with pytest.raises(ValueError, match=r"is not numeric|is a floating point"):
+    with pytest.raises(ValueError, match=r"is not numeric|is floating point"):
         convert_variables_category_metadata_labels(pd.Series(data), metadata_labels)
 
 
@@ -99,7 +99,7 @@ def test_convert_variables_category_metadata_labels_invalid_data(data, metadata_
 def test_convert_religious_denomination_category_invalid_data(data):
     with pytest.raises(
         ValueError,
-        match=r"is not numeric|is a floating point|has values outside range",
+        match=r"is not numeric|is floating point|has values outside range",
     ):
         convert_religious_denomination_category(pd.Series(data))
 
@@ -116,7 +116,7 @@ def test_convert_religious_denomination_category_invalid_data(data):
 def test_convert_actively_religious_category_invalid_data(data):
     with pytest.raises(
         ValueError,
-        match=r"is not numeric|is a floating point|has values outside range",
+        match=r"is not numeric|is floating point|has values outside range",
     ):
         convert_actively_religious_category(pd.Series(data))
 
@@ -133,6 +133,6 @@ def test_convert_actively_religious_category_invalid_data(data):
 def test_convert_currently_religious_category_invalid_data(data):
     with pytest.raises(
         ValueError,
-        match=r"is not numeric|is a floating point|has values outside range",
+        match=r"is not numeric|is floating point|has values outside range",
     ):
         convert_currently_religious_category(pd.Series(data))
