@@ -8,6 +8,7 @@ from religiosity_and_trust.analysis.ols_model import fit_ols_model
 
 DESIRED_PRECISION: float = 10e-2
 
+
 @pytest.fixture
 def ols_data() -> pd.DataFrame:
     rng = np.random.default_rng(seed=0)
@@ -21,7 +22,9 @@ def ols_data() -> pd.DataFrame:
 
 def test_fit_ols_model_recover_coefficients(ols_data: pd.DataFrame) -> None:
     formula = "outcome ~ covariate"
-    model = fit_ols_model(ols_data, formula=formula, subset_cols=["outcome", "covariate"])
+    model = fit_ols_model(
+        ols_data, formula=formula, subset_cols=["outcome", "covariate"]
+    )
     params = model.params
     assert np.abs(params["Intercept"] - 1.0) < DESIRED_PRECISION
     assert np.abs(params["covariate"] - 3.0) < DESIRED_PRECISION

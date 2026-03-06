@@ -22,7 +22,9 @@ def data() -> pd.DataFrame:
 
 def test_fit_logit_model_recover_coefficients(data: pd.DataFrame) -> None:
     formula = "outcome_numerical ~ covariate"
-    model = fit_logit_model(data, formula=formula, subset_cols=["outcome_numerical", "covariate"])
+    model = fit_logit_model(
+        data, formula=formula, subset_cols=["outcome_numerical", "covariate"]
+    )
     params = model.params
     assert np.abs(params["Intercept"]) < DESIRED_PRECISION
     assert np.abs(params["covariate"] - 2.0) < DESIRED_PRECISION

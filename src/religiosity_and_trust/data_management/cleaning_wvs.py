@@ -151,7 +151,7 @@ def convert_religious_denomination_category(series: pd.Series) -> pd.Series:
     sr = series.replace(RELIGION_CATEGORIES.CHRISTIAN, 1)
     sr = sr.replace(RELIGION_CATEGORIES.JEWISH, 2)
     sr = sr.replace(RELIGION_CATEGORIES.MUSLIM, 3)
-    sr = sr.replace(RELIGION_CATEGORIES.HINDU,4)
+    sr = sr.replace(RELIGION_CATEGORIES.HINDU, 4)
     sr = sr.replace(RELIGION_CATEGORIES.BUDDHIST, 5)
     sr = sr.replace(RELIGION_CATEGORIES.OTHER, 6)
     sr = sr.replace(RELIGION_CATEGORIES.NONE, 7)
@@ -171,7 +171,7 @@ def convert_religious_denomination_category(series: pd.Series) -> pd.Series:
 
 def convert_actively_religious_category(series: pd.Series) -> pd.Series:
     """Converts the actively religious numeric series to a categorical series."""
-    _fail_if_series_not_numeric(series) 
+    _fail_if_series_not_numeric(series)
     _fail_if_series_floating_point(series)
     _fail_if_series_outside_categorical_range(
         series,

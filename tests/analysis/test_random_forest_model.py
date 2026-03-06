@@ -4,7 +4,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from religiosity_and_trust.analysis.random_forest_model import fit_random_forest, calculate_feature_importance
+from religiosity_and_trust.analysis.random_forest_model import (
+    fit_random_forest,
+)
 
 
 @pytest.fixture
