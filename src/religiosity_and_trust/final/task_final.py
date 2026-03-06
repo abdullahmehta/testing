@@ -83,7 +83,7 @@ def task_create_logit_table(
 def task_plot_random_forest_feature_importance(
     script: Path = SRC / "final" / "plot_figures.py",
     importance_path: Path = BLD
-    / "estimation_results"
+    / "random_forest_output"
     / "feature_importance_trust_most.csv",
     produces: Path = DOCUMENTS / "public" / "feature_importance_trust_most.png",
 ) -> None:

@@ -86,7 +86,7 @@ def task_fit_trust_most_logit(
 def task_fit_random_forest(
     script: Path = SRC / "analysis" / "random_forest_model.py",
     data: Path = BLD / "data" / "merged_data.pickle",
-    produces: Path = BLD / "estimation_results" / "random_forest_trust_most.pickle",
+    produces: Path = BLD / "random_forest_output" / "random_forest_trust_most.pickle",
 ) -> None:
     df = pd.read_pickle(data)
 
@@ -105,8 +105,8 @@ def task_fit_random_forest(
 @pytask.task(id="feature_importance")
 def task_calculate_feature_importance(
     script: Path = SRC / "analysis" / "random_forest_model.py",
-    model_path: Path = BLD / "estimation_results" / "random_forest_trust_most.pickle",
-    produces: Path = BLD / "estimation_results" / "feature_importance_trust_most.csv",
+    model_path: Path = BLD / "random_forest_output" / "random_forest_trust_most.pickle",
+    produces: Path = BLD / "random_forest_output" / "feature_importance_trust_most.csv",
 ) -> None:
     model = pd.read_pickle(model_path)
     importance_df = calculate_feature_importance(model)
