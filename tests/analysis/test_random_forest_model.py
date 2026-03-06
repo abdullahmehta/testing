@@ -19,13 +19,13 @@ def rf_data() -> pd.DataFrame:
     return pd.DataFrame({"outcome": (y > 0).astype(int), "x1": x1, "x2": x2})
 
 
-def test_rf_model_output_shape(rf_data):
+def test_rf_model_output_shape(rf_data: pd.DataFrame) -> None:
     model = fit_random_forest(rf_data, outcome="outcome", predictors=["x1", "x2"])
     predictions = model.predict(rf_data[["x1", "x2"]])
     assert predictions.shape == (len(rf_data),)
 
 
-def test_rf_model_predictions_finite(rf_data):
+def test_rf_model_predictions_finite(rf_data: pd.DataFrame) -> None:
     model = fit_random_forest(rf_data, outcome="outcome", predictors=["x1", "x2"])
     predictions = model.predict(rf_data[["x1", "x2"]])
     assert np.all(np.isfinite(predictions))

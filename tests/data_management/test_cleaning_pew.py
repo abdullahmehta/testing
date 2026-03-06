@@ -52,18 +52,18 @@ def test_convert_majority_category():
         ["buddhist", "hindu", "jew", "other_religion", 123],
     ],
 )
-def test_convert_majority_category_invalid_data(data):
+def test_convert_majority_category_invalid_data(data: list) -> None:
     with pytest.raises(ValueError, match=r"contains invalid categories"):
         convert_majority_category(pd.Series(data))
 
 
 @pytest.mark.parametrize("data", [["1,000", "2,500", 3000], ["1,000", "2,500", None]])
-def test_remove_commas_from_number_invalid_data(data):
+def test_remove_commas_from_number_invalid_data(data: list) -> None:
     with pytest.raises(ValueError, match=r"is not of string dtype"):
         remove_commas_from_number(pd.Series(data))
 
 
 @pytest.mark.parametrize("data", [["1,000", "2,500", 3000], ["1,000", "2,500", None]])
-def test_rename_countries_invalid_data(data):
+def test_rename_countries_invalid_data(data: list) -> None:
     with pytest.raises(ValueError, match=r"is not of string dtype"):
         rename_countries(pd.Series(data))

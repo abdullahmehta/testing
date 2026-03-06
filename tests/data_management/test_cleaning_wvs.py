@@ -71,13 +71,13 @@ def test_convert_currently_religious_category():
 @pytest.mark.parametrize(
     "data", [[0, 2, 1, 3, 2, 4, -10], [1, "abc", 3, "def", 5, 6, 7]]
 )
-def test_clean_missing_invalid_data(data):
+def test_clean_missing_invalid_data(data: list) -> None:
     with pytest.raises(ValueError, match=r"is not numeric|has values less than"):
         clean_missing(pd.Series(data))
 
 
 @pytest.mark.parametrize("data", [[0, 1, 3, 2, 4, -10], [1, "abc", 3, "def", 5, 6, 7]])
-def test_clean_missing_religious_denomination_invalid_data(data):
+def test_clean_missing_religious_denomination_invalid_data(data: list) -> None:
     with pytest.raises(ValueError, match=r"is not numeric|has values less than"):
         clean_missing_religious_denomination(pd.Series(data))
 
@@ -90,13 +90,13 @@ def test_clean_missing_religious_denomination_invalid_data(data):
         ([1, "abc", 3], {1: "Low", 2: "Medium", 3: "High"}),
     ],
 )
-def test_convert_variables_category_metadata_labels_invalid_data(data, metadata_labels):
+def test_convert_variables_category_metadata_labels_invalid_data(data: list, metadata_labels: dict) -> None:
     with pytest.raises(ValueError, match=r"is floating point|is not numeric"):
         convert_variables_category_metadata_labels(pd.Series(data), metadata_labels)
 
 
 @pytest.mark.parametrize("data", [[-1, 1], [1, "abc", "def"], [1, 10], [1, 1.2]])
-def test_convert_religious_denomination_category_invalid_data(data):
+def test_convert_religious_denomination_category_invalid_data(data: list) -> None:
     with pytest.raises(
         ValueError,
         match=r"is not numeric|is floating point|has values outside range",
@@ -113,7 +113,7 @@ def test_convert_religious_denomination_category_invalid_data(data):
         [1, 2.5],
     ],
 )
-def test_convert_actively_religious_category_invalid_data(data):
+def test_convert_actively_religious_category_invalid_data(data: list) -> None:
     with pytest.raises(
         ValueError,
         match=r"is not numeric|is floating point|has values outside range",
@@ -130,7 +130,7 @@ def test_convert_actively_religious_category_invalid_data(data):
         [1, 2.5],
     ],
 )
-def test_convert_currently_religious_category_invalid_data(data):
+def test_convert_currently_religious_category_invalid_data(data: list) -> None:
     with pytest.raises(
         ValueError,
         match=r"is not numeric|is floating point|has values outside range",
