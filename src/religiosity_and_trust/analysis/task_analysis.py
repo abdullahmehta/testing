@@ -5,11 +5,13 @@ from pathlib import Path
 import pandas as pd
 import pytask
 
-from religiosity_and_trust.analysis.logit_model import fit_logit_model
-from religiosity_and_trust.analysis.ols_model import fit_ols_model
 from religiosity_and_trust.analysis.random_forest_model import (
     calculate_feature_importance,
     fit_random_forest,
+)
+from religiosity_and_trust.analysis.regression_models import (
+    fit_logit_model,
+    fit_ols_model,
 )
 from religiosity_and_trust.config import BLD, SRC
 
@@ -57,7 +59,7 @@ for model_name, formula in REGRESSION_FORMULAS.items():
 
     @pytask.task(id=model_name + "_ols")
     def task_fit_ols_model(
-        script: Path = SRC / "analysis" / "ols_model.py",
+        script: Path = SRC / "analysis" / "regression_models.py",
         data: Path = BLD / "data" / "merged_data.pickle",
         produces: Path = produces,
         formula: str = formula,
@@ -70,7 +72,7 @@ for model_name, formula in REGRESSION_FORMULAS.items():
 
 @pytask.task(id="trust_most_logit")
 def task_fit_trust_most_logit(
-    script: Path = SRC / "analysis" / "logit_model.py",
+    script: Path = SRC / "analysis" / "regression_models.py",
     data: Path = BLD / "data" / "merged_data.pickle",
     produces: Path = BLD / "estimation_results" / "trust_most_logit.pickle",
 ) -> None:
