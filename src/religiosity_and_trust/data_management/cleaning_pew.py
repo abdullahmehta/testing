@@ -1,8 +1,12 @@
 """Functions to clean the raw Pew data."""
+from typing import NamedTuple
 
 import numpy as np
 import pandas as pd
 
+class FILTERS(NamedTuple):
+    YEAR: int = 2020
+    LEVEL: int = 1
 
 def clean_pew_data(raw: pd.DataFrame) -> pd.DataFrame:
     """Filters and cleans the raw Pew data on religiosity and trust.
@@ -48,12 +52,13 @@ def clean_pew_data(raw: pd.DataFrame) -> pd.DataFrame:
 
 
 #Helper functions
+FILTERS = FILTERS()
 
 def _filter_raw(raw: pd.DataFrame) -> pd.DataFrame:
     """Filters raw data to Year 2020 and country entries only."""
     _fail_if_year_col_missing(raw)
     _fail_if_no_rows_after_filter(raw)
-    return raw[(raw["Year"] == 2020) & (raw["Level"] == 1)]
+    return raw[(raw["Year"] == FILTERS.YEAR) & (raw["Level"] == FILTERS.LEVEL)]
 
 
 def remove_commas_from_number(series: pd.Series) -> pd.Series:
@@ -126,7 +131,7 @@ def _fail_if_year_col_missing(raw: pd.DataFrame):
     
 
 def _fail_if_no_rows_after_filter(raw: pd.DataFrame):
-    """Raise ValueError if no rows remain after filtering for Year 2020 and country entries."""
-    if raw[(raw["Year"] == 2020) & (raw["Level"] == 1)].empty:
-        error_msg = "No rows remain after filtering for Year == 2020 and Level == 1."
+    """Raise ValueError if no rows remain after filtering for Year and Level."""
+    if raw[(raw["Year"] == FILTERS.YEAR) & (raw["Level"] == FILTERS.LEVEL)].empty:
+        error_msg = f"No rows remain after filtering for Year and Level"
         raise ValueError(error_msg)

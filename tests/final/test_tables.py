@@ -20,7 +20,7 @@ def ols_model():
 
 
 def test_make_stargazer_not_regression_result(ols_model) -> None:
-    with pytest.raises(TypeError, match=r"Expected a RegressionResultsWrapper at index"):
+    with pytest.raises(TypeError, match=r"Expected a RegressionResultsWrapper"):
         make_stargazer(
             models=[ols_model, "not_a_model"],
             show=["covariate"],

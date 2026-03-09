@@ -1,4 +1,5 @@
 ---
+exclude: ^src/religiosity_and_trust/data/
 repos:
   - repo: meta
     hooks:

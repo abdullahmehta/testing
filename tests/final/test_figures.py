@@ -22,7 +22,9 @@ def ols_model():
     x = rng.normal(size=1_000)
     y = 1.0 + 2.0 * x + rng.normal(size=1_000)
     data = pd.DataFrame({"outcome": y, "covariate": x})
-    return fit_ols_model(data, formula="outcome ~ covariate", subset_cols=["outcome", "covariate"])
+    return fit_ols_model(
+        data, formula="outcome ~ covariate", subset_cols=["outcome", "covariate"]
+        )
 
 
 def test_plot_feature_importance_not_dataframe(importance_df: pd.DataFrame) -> None:
