@@ -26,7 +26,7 @@ Center is also used. The steps to retrieve the data are as follows:
    a STATA script, which can be found in
    `src\religiosity_and_trust\truncate_wvs_outside_workflow.do`. Stata was preferred
    here for ease of maintaining value labels.
-1. Place it in the `src\religiosity_and_trustdata` folder as a dta file, **not a zip
+1. Place it in the `src\religiosity_and_trust\data` folder as a dta file, **not a zip
    file.**
 1. Go to
    https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/
@@ -38,7 +38,7 @@ Center is also used. The steps to retrieve the data are as follows:
 
 ## Building the Project
 
-First, clone this repository (). The `src\religiosity_and_trust` folder contains all the
+First, clone this repository (https://github.com/iame-uni-bonn/final-project-abdullahmehta). The `src\religiosity_and_trust` folder contains all the
 files necessary to produce the cleaned data files, estimation models, tables and graphs
 that result from this project. The python scripts that handle these tasks are all
 prefixed by `task_`, and are executed by running the following code:
@@ -88,19 +88,19 @@ The cleaning process consists of 3 python scripts:
 1. `cleaning_wvs.py`:
    - Only retains the relevant variables from the WVS dataset.
    - Renames columns.
-   - Creates a variable for the square of one'S age.
+   - Creates a variable for the square of one's age.
    - Handles those responses that are not valid for analysis.
    - Adds labels to categorical variables.
    - Creates binary variables for religiosity based on responses.
    - Creates numerical versions for all variables for machine learning.
    - Saves data in .pkl format.
-1. `Cleaning_pew.py`
+1. `cleaning_pew.py`
    - Only retains the relevant variables from the Pew dataset.
    - Renames columns.
    - Cleans country names for better mapping onto the WVS data.
    - Converts string count data to integer values
    - Adds a column that denotes the majority religion in each country.
-1. `Merge.py`
+1. `merge.py`
    - Merges the WVS with the Pew dataset using the countries in the WVS as the main
      reference. All those countries in the Pew dataset that did not belong to the WVS
      were dropped.
@@ -138,10 +138,10 @@ The analysis consists of 2 python scripts:
 This project utilizes the following libraries:
 
 1. `statsmodel` - for estimating regressions
-1. `scikit-learn` - for data visualization
-1. `matplotlib` - for data visualization
-1. `seaborn` - for generating figures
-1. `stargazer` - for generating tables
+1. `scikit-learn` - for machine learning
+1. `matplotlib` - for creating figures
+1. `seaborn` - for stylized plots
+1. `stargazer` - for formatting tables
 1. `pandas`- for data handling and manipulation
 1. `numpy` - for mathematical operations
 
