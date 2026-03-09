@@ -207,7 +207,9 @@ def convert_currently_religious_category(series: pd.Series) -> pd.Series:
     )
 
 
-# FAIL FUNCTIONS
+# Error handling
+
+
 def _fail_if_series_not_numeric(series: pd.Series):
     """Checks if a series is of numeric dtype and raises an error if not."""
     if not pd.api.types.is_numeric_dtype(series):
