@@ -18,32 +18,28 @@ This project utilizes data from the seventh wave of the World Value Survey, as w
 Center. The steps to retrieve the data are as follows:
 
 1. For the WVS dataset, go to https://www.worldvaluessurvey.org/WVSDocumentationWV7.jsp
-1. Under the heading of 'Statistical Data Files', download the file that reads "WVS
+2. Under the heading of 'Statistical Data Files', download the file that reads "WVS
    Cross-National Wave 7 stata v6 0.zip"
-1. Filter only those countries out that exist in Europe or the Americas. I did so using
-   a STATA script, which can be found in
-   `src/religiosity_and_trust/truncate_wvs_outside_workflow.do`. Stata was preferred
-   here for ease of maintaining value labels.
-1. Place it in the `src/religiosity_and_trust/data` folder as a dta file, **not a zip
+3. Place it in the `src/religiosity_and_trust/data` folder as a dta file, **not a zip
    file.**
-1. Go to
+4. Go to
    https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/
    and download the data from the link provided (alternatively: directly retrieve it
    from this download link:
    https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/Religious-Composition-2010-2020-dataset.zip)
-1. Place the file that reads 'Religious Composition 2010-2020 (rounded counts).csv' in
+5. Place the file that reads 'Religious Composition 2010-2020 (rounded counts).csv' in
    the `src/religiosity_and_trust/data` folder as a .csv file, **not a zip file**
 
 
 ## Building the Project
 
-Owing to the large file of the WVS dataset, Git LFS must be installed before cloning this project. This is done by executing:
+Owing to the large file of the WVS dataset, Git LFS must be installed before cloning this project. First download and install the extension by going to https://git-lfs.com/. Then, run the following:
 
 ```
 $git intall lfs
 ```
 
-Then, clone this repository (https://github.com/iame-uni-bonn/final-project-abdullahmehta). The `src/religiosity_and_trust` folder contains all the
+Now you may clone this repository (https://github.com/iame-uni-bonn/final-project-abdullahmehta). The `src/religiosity_and_trust` folder contains all the
 files necessary to produce the cleaned data files, estimation models, tables and graphs
 that result from this project. The python scripts that handle these tasks are all
 prefixed by `task_`, and are executed by running the following code:
