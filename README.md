@@ -11,26 +11,30 @@ This study seeks to utilize data from the World Value Survey and Pew Research Ce
 
 # How to Run the Project
 ## Downloading the data
-This project utilizes data from the seventh wave of the World Value Survey. However, owing to the size limit for data files on Git, it truncates the dataset to only include those individuals who reside in Europe and the Americas. Data from the Pew Research Center is also used. To obtain the data:
-1. Download the WVS data as a .dta file from:
-2. Filter the data for those countries that are only in Europe and the Americas.
-3. Go to 
+This project utilizes data from the seventh wave of the World Value Survey. However, owing to the size limit for data files on Git, it truncates the dataset to only include those individuals who reside in Europe and the Americas. Data from the Pew Research Center is also used. The steps to retrieve the data are as follows:
+1. For the WVS dataset, go to https://www.worldvaluessurvey.org/WVSDocumentationWV7.jsp
+2. Under the heading of 'Statistical Data Files', download the file that reads "WVS Cross-National Wave 7 stata v6 0.zip"
+3. Filter only those countries out that exist in Europe or the Americas. I did so using a STATA script, which can be found in ```src\religiosity_and_trust\truncate_wvs_outside_workflow.do```. Stata was preferred here for ease of maintaining value labels.
+4. Place it in the ```src\religiosity_and_trustdata``` folder as a dta file, **not a zip file.**
+5. Go to https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/ and download the data from the link provided (alternatively: directly retrieve it from this download link: https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/Religious-Composition-2010-2020-dataset.zip)
+6. Place the  file that reads 'Religious Composition 2010-2020 (rounded counts).csv' in the ```src\religiosity_and_trust\data``` folder as a .csv file, **not a zip file**
+
 
 
 ## Building the Project
-First, clone this repository (). The ```src``` folder contains all the files necessary to produce the cleaned data files, estimation models, tables and graphs that result from this project. To produce the final paper, the relevant files are in the ```documents``` folder. The python scripts that handle these tasks are all prefixed by ```task_```, and are executed by running the following code:
+First, clone this repository (). The ```src\religiosity_and_trust``` folder contains all the files necessary to produce the cleaned data files, estimation models, tables and graphs that result from this project. The python scripts that handle these tasks are all prefixed by ```task_```, and are executed by running the following code:
 
 ```python
 $pytask
 ```
 
-Furthermore, this project contains test scripts to check for the functionality of the functions used for cleaning, estimation, plotting, and making tables. These are found in ```FINAL-PROJECT-ABDULLAHMEHTA\tests``` folder, and are identified by their ```test_``` prefix. To run these tests, execute:
+Furthermore, this project contains test scripts to check for the functionality of the functions used for cleaning, estimation, plotting, and making tables. These are found in the ```tests``` folder, and are identified by their ```test_``` prefix. To run these tests, execute:
 
 ```python
 $pytest
 ```
 ## Project Structure
-Within the ```src``` folder, there are 3 main folders that contain the relevant python scripts. The order of execution is as follows:
+Within the ```src\religiosity_and_trust``` folder, there are 3 main folders that contain the relevant python scripts. The order of execution is as follows:
 
 ```
 src/
