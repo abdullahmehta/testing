@@ -23,58 +23,58 @@ as well as the
 Led by a team of international scholars, the WVS questionnaire is designed to gain
 insight into prevalent beliefs, values, and attitudes, as well as their changes over
 time and across societies. The base dataset consists of 97,220 individual-level
-observations spread across 66 countries. The Pew Research's dataset is used in addition
-to the WVS to gain metrics on country-level religion demographic for the year 2020.
-While the regression utilizes individual-level responses from the WVS to estimate the
-effect of religiosity on trust, the random forest algorithm also takes into account
+observations spread across 66 countries. The Pew Research dataset is used in addition to
+the WVS to obtain metrics on country-level religion demographic for the year 2020. While
+the regression utilizes individual-level responses from the WVS to estimate the effect
+of religiosity on trust, the random forest algorithm also takes into account
 country-level religiosity using the Pew dataset.
 
-Our main dependent variable of interest is levels of general trust. We construct this
+My main dependent variable of interest is levels of general trust. I construct this
 measure using the following survey question: "Generally speaking, would you say that
 most people can be trusted or that you need to be very careful in dealing with people?"
 The responses to this answer are binary, as people can either choose "Yes" or "No". We
 discard those responses that are ambivalent.
 
-We also wish to analyse different manifestations of trust to deepen our understanding of
+I also wish to analyse different manifestations of trust to deepen our understanding of
 the relationship, and hence use answers to the following question as well: "I'd like to
 ask you how much you trust people from various groups. Could you tell me for each
 whether you trust people from this group completely, somewhat, not very much or not at
-all?". The responses we focus on are to the groups "People you know personally" and
+all?". The responses I focus on are to the groups "People you know personally" and
 "People you meet for the first time". The answers to this question are ordinal, as
 people could choose from the following: Do not trust at all, Do not trust very much,
 Trust somewhat, and Trust completely.
 
-We capture individual religiosity via 2 variables. `Actively Religious` is a binary
+I capture individual religiosity via 2 variables. `Actively Religious` is a binary
 variable that equals 1 when an individual attends religious services at least once a
 week, and 0 otherwise. `Currently Religious` is a binary variable that equals 1 when an
 individual attends religious services at least once a year, and 0 otherwise. These 2
-variables are mutually exclusive by construction. The control variables for our
+variables are mutually exclusive by construction. The control variables for the
 regression are taken from the WVS dataset, and include `Age`, `Age Square`, `Health`,
 `Education`, `Income`, `Gender`. `Age` and `Age Square` are continuous, while the rest
 are categorical variables. The Pew Research dataset contains columns representing the
 number of people in a country belonging to each of the following religious categories
 for the year 2020: Hinduism, Islam, Christianity, Judaism, Buddhism, Other, and None.
-Using this, we compute a categorical variable that denotes which religion is dominant in
-a given country. While this variable is not used in the regression, we use this for our
+Using this, I compute a categorical variable that denotes which religion is dominant in
+a given country. While this variable is not used in the regression, I use this for the
 random forest algorithm which checks feature importance.
 
 {ref}`fig:actively_religious` compares the coefficients for the `Actively Religious`
-variable when running the main OLS estimation on the 3 different dependent variables. We
-can see that all the coefficients are negative, as well as their confidence interval
+variable when running the main OLS estimation on the 3 different dependent variables.
+One can see that all the coefficients are negative, as well as their confidence interval
 range. Since the dependent variables are designed such that the lower score is assigned
 to greater trust, this suggests that being actively religious does indeed have a
-positive impact on trust levels. Interestingly, the coefficients for trusting strangers
-and trusting personally known people are substantially more negative than that of
-trusting most people. It is worth noting, however, that the variables are distinct by
-design with Trust Most being binary, and Trust Strangers and Trust Personally having 4
-categories each. The figure also suggests that religiosity is most impactful for one's
-trust towards strangers.
+positive impact on trust levels. Interestingly, the absolute values of the coefficients
+for trusting strangers and trusting personally known people are substantially greater
+than that of trusting most people. It is worth noting, however, that the variables are
+distinct by design with `Trust Most` being binary, and `Trust Strangers` and
+`Trust Personally` having 4 categories each. The figure also suggests that religiosity
+is most impactful for one's trust towards strangers.
 
 {ref}`fig:currently_religious` showcases the same comparison, but for the coefficients
 for the `Currently Religious` variable. Similar results can be seen here, as all the
 coefficients are negative, including their confidence intervals. Furthermore, the
-coefficients for trusting strangers and people personally known are more negative than
-that of trusting most people, and the absolute magnitude is greatest for the coefficient
+absolute values of the coefficients for trusting strangers and people personally known
+are greater than that of trusting most people, and it is greatest for the coefficient
 attached to trusting strangers. Hence, for both measures of religiosity, these findings
 suggest that religious participation drives greater trust.
 
@@ -87,7 +87,7 @@ suggest that religious participation drives greater trust.
 width: 85%
 label: fig:actively_religious
 ---
-Coefficients reflecting the effect of active religious participation, defined as attending religious services at least once a week, on the 3 different measures of trust.
+Coefficients reflecting the effect of active religious participation- defined as attending religious services at least once a week- on the 3 different measures of trust.
 ```
 
 ```{figure} public/currently_religious_coef_ci.png
@@ -95,7 +95,7 @@ Coefficients reflecting the effect of active religious participation, defined as
 width: 85%
 label: fig:currently_religious
 ---
-Coefficients reflecting the effect of current religious participation, defined as attending religious services at least once a year, on the 3 different measures of trust.
+Coefficients reflecting the effect of current religious participation- defined as attending religious services at least once a year- on the 3 different measures of trust.
 ```
 
 ```{raw} latex
@@ -121,7 +121,7 @@ align: center
 ```
 
 {ref}`tab:logit` presents the full results of the Logistic regression when using
-`Trust Most`. This serves as a robustness check, and corroborates the findings of our
+`Trust Most`. This serves as a robustness check, and corroborates the findings of the
 OLS results.
 
 ````{table} Estimation results of the Logit models.
@@ -138,8 +138,8 @@ align: center
 ```
 
 As an additional analysis, a random forest algorithm with 100 trees is used to determine
-which features from amongst the predictors we used is most important in determining
-`Trust Most`. For this, we also include the dominant country religion as a variable,
+which features from amongst the predictors is most important in determining
+`Trust Most`. For this, I also include the dominant country religion as a variable,
 titled `majority_rel_numerical`, as well as the religious denomination variable in the
 WVS, titled `religious_denomination_numerical`. The results are presented in
 {ref}`fig:feature_importance`, and showcase that the country one resides in as well as
