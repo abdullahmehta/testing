@@ -18,7 +18,7 @@ from religiosity_and_trust.data_management.merge import (
 
 def task_clean_wvs_data(
     script: Path = SRC / "data_management" / "cleaning_wvs.py",
-    data: Path = SRC / "data" / "WVS_Cross-National_Wave_7_stata_v6_0.dta",
+    data: Path = SRC / "data" / "WVS_wave_7.dta",
     produces=BLD / "data" / "cleaned_wvs_data.pickle",
 ):
     """Clean the wvs data set."""
