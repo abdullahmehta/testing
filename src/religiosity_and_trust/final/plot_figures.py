@@ -17,6 +17,10 @@ def plot_feature_importance(importance_df: pd.DataFrame) -> Figure:
         Figure: A matplotlib Figure object containing the feature importance plot.
 
     """
+    _fail_if_not_dataframe(importance_df)
+    _fail_if_empty_dataframe(importance_df)
+    _fail_if_missing_importance_cols(importance_df)
+
     fig, ax = plt.subplots(figsize=(10, 6))
 
     sns.barplot(
@@ -56,14 +60,18 @@ def plot_coef_ci(
         Figure: A matplotlib Figure showing the coefficient and CI.
 
     """
-    models = [model_1, model_2, model_3]
+    models = [("model_1", model_1), ("model_2", model_2), ("model_3", model_3)]
+
+    for name, model in models:
+        _fail_if_not_regression_result(model)
+        _fail_if_var_not_in_model(model, var, name)
+
     variable_name = var.split("C(")[1].split(")")[0].replace("_", " ").title()
     rows = []
 
-    for model in models:
+    for _name, model in models:
         coef = float(model.params[var])
         ci = model.conf_int(alpha=0.05)
-
         lo = float(ci.loc[var].iloc[0])
         hi = float(ci.loc[var].iloc[1])
         label = (
@@ -95,3 +103,42 @@ def plot_coef_ci(
 
     fig.tight_layout()
     return fig
+
+
+# Error handling
+def _fail_if_not_dataframe(importance_df):
+    """Raise TypeError if importance_df is not a pandas DataFrame."""
+    if not isinstance(importance_df, pd.DataFrame):
+        error_msg = f"Expected a DataFrame, but got {type(importance_df).__name__}"
+        raise TypeError(error_msg)
+
+
+def _fail_if_empty_dataframe(importance_df):
+    """Raise ValueError if the DataFrame has no rows."""
+    if importance_df.empty:
+        error_msg = "DataFrame is empty — nothing to plot."
+        raise ValueError(error_msg)
+
+
+def _fail_if_missing_importance_cols(importance_df):
+    """Raise KeyError if 'feature' or 'importance' columns are missing."""
+    missing = [
+        col for col in ["feature", "importance"] if col not in importance_df.columns
+    ]
+    if missing:
+        error_msg = f"Required columns missing from DataFrame: {missing}"
+        raise KeyError(error_msg)
+
+
+def _fail_if_not_regression_result(model):
+    """Raise TypeError if model is not a RegressionResultsWrapper."""
+    if not isinstance(model, RegressionResultsWrapper):
+        error_msg = "Expected a RegressionResultsWrapper"
+        raise TypeError(error_msg)
+
+
+def _fail_if_var_not_in_model(model, var, name):
+    """Raise KeyError if var is not a parameter in the model."""
+    if var not in model.params.index:
+        error_msg = f"Variable '{var}' not found in {name} parameters."
+        raise KeyError(error_msg)
