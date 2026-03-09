@@ -14,10 +14,8 @@ investigate:
 
 ## Downloading the data
 
-This project utilizes data from the seventh wave of the World Value Survey. However,
-owing to the size limit for data files on Git, it truncates the dataset to only include
-those individuals who reside in Europe and the Americas. Data from the Pew Research
-Center is also used. The steps to retrieve the data are as follows:
+This project utilizes data from the seventh wave of the World Value Survey, as well as data from the Pew Research
+Center. The steps to retrieve the data are as follows:
 
 1. For the WVS dataset, go to https://www.worldvaluessurvey.org/WVSDocumentationWV7.jsp
 1. Under the heading of 'Statistical Data Files', download the file that reads "WVS
@@ -36,18 +34,21 @@ Center is also used. The steps to retrieve the data are as follows:
 1. Place the file that reads 'Religious Composition 2010-2020 (rounded counts).csv' in
    the `src/religiosity_and_trust/data` folder as a .csv file, **not a zip file**
 
-**IMPORTANT NOTE**: While I had truncated the the WVS datafile to accomodate Git's size limit, I still had the larger original version in my commit history, as that is what I began the project on before I pushed it to the remote repository. Hence, Git LFS must be installed to retrieve the actual .dta files I have used in my project. Instructions for the installation and usage of Git LFS can be found here: https://git-lfs.com/. I nonetheless chose to continue this project on the truncated dataset.
 
 ## Building the Project
 
-First, clone this repository (https://github.com/iame-uni-bonn/final-project-abdullahmehta). As mentioned above, it is necessary to have Git LFS installed to clone this project.
+Owing to the large file of the WVS dataset, Git LFS must be installed before cloning this project. This is done by executing:
 
-The `src/religiosity_and_trust` folder contains all the
+```
+$git intall lfs
+```
+
+Then, clone this repository (https://github.com/iame-uni-bonn/final-project-abdullahmehta). The `src/religiosity_and_trust` folder contains all the
 files necessary to produce the cleaned data files, estimation models, tables and graphs
 that result from this project. The python scripts that handle these tasks are all
 prefixed by `task_`, and are executed by running the following code:
 
-```python
+```
 $pytask
 ```
 
@@ -56,7 +57,7 @@ functions used for cleaning, estimation, plotting, and making tables. These are 
 the `tests` folder, and are identified by their `test_` prefix. To run these tests,
 execute:
 
-```python
+```
 $pytest
 ```
 
