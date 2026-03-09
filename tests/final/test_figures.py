@@ -5,15 +5,20 @@ import pandas as pd
 import pytest
 
 from religiosity_and_trust.analysis.regression_models import fit_ols_model
-from religiosity_and_trust.final.plot_figures import plot_coef_ci, plot_feature_importance
+from religiosity_and_trust.final.plot_figures import (
+    plot_coef_ci,
+    plot_feature_importance,
+)
 
 
 @pytest.fixture
 def importance_df() -> pd.DataFrame:
-    return pd.DataFrame({
-        "feature": ["x1", "x2", "x3"],
-        "importance": [0.5, 0.3, 0.2],
-    })
+    return pd.DataFrame(
+        {
+            "feature": ["x1", "x2", "x3"],
+            "importance": [0.5, 0.3, 0.2],
+        }
+    )
 
 
 @pytest.fixture
@@ -24,7 +29,7 @@ def ols_model():
     data = pd.DataFrame({"outcome": y, "covariate": x})
     return fit_ols_model(
         data, formula="outcome ~ covariate", subset_cols=["outcome", "covariate"]
-        )
+    )
 
 
 def test_plot_feature_importance_not_dataframe(importance_df: pd.DataFrame) -> None:

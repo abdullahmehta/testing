@@ -1,5 +1,9 @@
 ---
-exclude: ^src/religiosity_and_trust/data/
+exclude: |
+  (?x)^(
+    src/religiosity_and_trust/data/|
+    src/religiosity_and_trust/truncate_wvs_outside_workflow\.do$
+  )
 repos:
   - repo: meta
     hooks:

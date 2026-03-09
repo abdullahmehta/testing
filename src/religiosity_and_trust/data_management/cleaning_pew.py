@@ -1,12 +1,15 @@
 """Functions to clean the raw Pew data."""
+
 from typing import NamedTuple
 
 import numpy as np
 import pandas as pd
 
+
 class FILTERS(NamedTuple):
     YEAR: int = 2020
     LEVEL: int = 1
+
 
 def clean_pew_data(raw: pd.DataFrame) -> pd.DataFrame:
     """Filters and cleans the raw Pew data on religiosity and trust.
@@ -51,8 +54,9 @@ def clean_pew_data(raw: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-#Helper functions
+# Helper functions
 FILTERS = FILTERS()
+
 
 def _filter_raw(raw: pd.DataFrame) -> pd.DataFrame:
     """Filters raw data to Year 2020 and country entries only."""
@@ -108,6 +112,7 @@ def convert_majority_category(series: pd.Series):
 
 # Error handling
 
+
 def _fail_if_series_not_string(series: pd.Series):
     """Checks if a series is of string dtype and raises an error if not."""
     if not pd.api.types.is_string_dtype(series):
@@ -120,7 +125,7 @@ def _fail_if_other_categories(series: pd.Series, valid_categories: list[str]):
     if not all(val in valid_categories for val in series.unique()):
         msg = f"{series.name} contains invalid categories."
         raise ValueError(msg)
-    
+
 
 def _fail_if_year_col_missing(raw: pd.DataFrame):
     """Raise KeyError if 'Year' or 'Level' columns are missing from raw data."""
@@ -128,10 +133,10 @@ def _fail_if_year_col_missing(raw: pd.DataFrame):
     if missing:
         error_msg = f"Required columns missing from DataFrame: {missing}"
         raise KeyError(error_msg)
-    
+
 
 def _fail_if_no_rows_after_filter(raw: pd.DataFrame):
     """Raise ValueError if no rows remain after filtering for Year and Level."""
     if raw[(raw["Year"] == FILTERS.YEAR) & (raw["Level"] == FILTERS.LEVEL)].empty:
-        error_msg = f"No rows remain after filtering for Year and Level"
+        error_msg = "No rows remain after filtering for Year and Level"
         raise ValueError(error_msg)

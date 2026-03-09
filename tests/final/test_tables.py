@@ -16,7 +16,7 @@ def ols_model():
     data = pd.DataFrame({"outcome": y, "covariate": x})
     return fit_ols_model(
         data, formula="outcome ~ covariate", subset_cols=["outcome", "covariate"]
-        )
+    )
 
 
 def test_make_stargazer_not_regression_result(ols_model) -> None:
