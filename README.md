@@ -24,9 +24,9 @@ Center is also used. The steps to retrieve the data are as follows:
    Cross-National Wave 7 stata v6 0.zip"
 1. Filter only those countries out that exist in Europe or the Americas. I did so using
    a STATA script, which can be found in
-   `src\religiosity_and_trust\truncate_wvs_outside_workflow.do`. Stata was preferred
+   `src/religiosity_and_trust/truncate_wvs_outside_workflow.do`. Stata was preferred
    here for ease of maintaining value labels.
-1. Place it in the `src\religiosity_and_trust\data` folder as a dta file, **not a zip
+1. Place it in the `src/religiosity_and_trust/data` folder as a dta file, **not a zip
    file.**
 1. Go to
    https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/
@@ -34,11 +34,15 @@ Center is also used. The steps to retrieve the data are as follows:
    from this download link:
    https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/Religious-Composition-2010-2020-dataset.zip)
 1. Place the file that reads 'Religious Composition 2010-2020 (rounded counts).csv' in
-   the `src\religiosity_and_trust\data` folder as a .csv file, **not a zip file**
+   the `src/religiosity_and_trust/data` folder as a .csv file, **not a zip file**
+
+**IMPORTANT NOTE**: While I had truncated the the WVS datafile to accomodate Git's size limit, I still had the larger original version in my commit history, as that is what I began the project on before I pushed it to the remote repository. Hence, Git LFS must be installed to retrieve the actual .dta files I have used in my project. Instructions for the installation and usage of Git LFS can be found here: https://git-lfs.com/. I nonetheless chose to continue this project on the truncated dataset.
 
 ## Building the Project
 
-First, clone this repository (https://github.com/iame-uni-bonn/final-project-abdullahmehta). The `src\religiosity_and_trust` folder contains all the
+First, clone this repository (https://github.com/iame-uni-bonn/final-project-abdullahmehta). As mentioned above, it is necessary to have Git LFS installed to clone this project.
+
+The `src/religiosity_and_trust` folder contains all the
 files necessary to produce the cleaned data files, estimation models, tables and graphs
 that result from this project. The python scripts that handle these tasks are all
 prefixed by `task_`, and are executed by running the following code:
@@ -58,7 +62,7 @@ $pytest
 
 ## Project Structure
 
-Within the `src\religiosity_and_trust` folder, there are 3 main folders that contain the
+Within the `src/religiosity_and_trust` folder, there are 3 main folders that contain the
 relevant python scripts. The order of execution is as follows:
 
 ```
@@ -76,8 +80,8 @@ src/
 ```
 
 The output estimation results and models are found in the
-`FINAL-PROJECT-ABDULLAHMEHTA\bld` folder, are not present in the remote repository. The
-output graphs and tables can be found in the `FINAL-PROJECT-ABDULLAHMEHTA\Documents`
+`FINAL-PROJECT-ABDULLAHMEHTA/bld` folder, are not present in the remote repository. The
+output graphs and tables can be found in the `FINAL-PROJECT-ABDULLAHMEHTA/Documents`
 folder. These are utilized to make the final pdf output of this project, titled
 `paper.pdf`.
 
