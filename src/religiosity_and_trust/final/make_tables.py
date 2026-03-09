@@ -5,26 +5,28 @@ from statsmodels.regression.linear_model import RegressionResultsWrapper
 
 
 def make_stargazer(
-    models: list[RegressionResultsWrapper], show: list[str], rename: dict
+    models: list[RegressionResultsWrapper],
+    covariate_order: list[str],
+    covariate_rename: dict,
 ) -> Stargazer:
-    """'Creates a formatted Stargazer object for the given models.
+    """Creates a formatted Stargazer object for the given models.
 
     Args:
         models (list): A list of estimation results.
-        show (list): A list of covariate names to be displayed.
-        rename (dict): A dictionary mapping covariate names to their display names.
+        covariate_order (list): A list of covariate names to be displayed.
+        covariate_rename (dict): A dictionary mapping covariate names to display names.
 
     Returns:
         Stargazer: A Stargazer object ready to be rendered as a regression table.
 
     """
     _fail_if_not_regression_result(models)
-    _fail_if_show_not_in_models(models, show)
-    _fail_if_rename_keys_not_in_show(show, rename)
+    _fail_if_show_not_in_models(models, covariate_order)
+    _fail_if_rename_keys_not_in_show(covariate_order, covariate_rename)
 
     sg = Stargazer(models)
-    sg.covariate_order(show)
-    sg.rename_covariates(rename)
+    sg.covariate_order(covariate_order)
+    sg.rename_covariates(covariate_rename)
     sg.add_line("Country fixed effects", ["Yes"] * len(models))
     sg.add_line("Robust SE (HC1)", ["Yes"] * len(models))
     return sg

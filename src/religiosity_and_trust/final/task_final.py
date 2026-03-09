@@ -12,7 +12,7 @@ from religiosity_and_trust.final.plot_figures import (
     plot_feature_importance,
 )
 
-VARIABLES_TO_SHOW = [
+COVARIATE_ORDER = [
     "C(actively_religious)[T.Yes]",
     "C(currently_religious)[T.Yes]",
     "health[T.Good]",
@@ -27,7 +27,7 @@ VARIABLES_TO_SHOW = [
     "C(gender)[T.Female]",
 ]
 
-VARIABLES_TO_RENAME = {
+COVARIATE_RENAME = {
     "C(actively_religious)[T.Yes]": "Actively religious",
     "C(currently_religious)[T.Yes]": "Currently religious",
     "health[T.Good]": "Health (Good)",
@@ -50,15 +50,17 @@ def task_create_ols_table(
     trust_personally: Path = BLD / "estimation_results" / "trust_personally_ols.pickle",
     trust_strangers: Path = BLD / "estimation_results" / "trust_strangers_ols.pickle",
     produces: Path = DOCUMENTS / "tables" / "ols_results.html",
-    show: list[str] = VARIABLES_TO_SHOW,
-    rename: dict[str, str] = VARIABLES_TO_RENAME,
+    covariate_order: list[str] = COVARIATE_ORDER,
+    covariate_rename: dict[str, str] = COVARIATE_RENAME,
 ) -> None:
     models = [
         pd.read_pickle(trust_most),
         pd.read_pickle(trust_personally),
         pd.read_pickle(trust_strangers),
     ]
-    sg = make_stargazer(models, show=show, rename=rename)
+    sg = make_stargazer(
+        models, covariate_order=covariate_order, covariate_rename=covariate_rename
+    )
     sg.custom_columns(["Trust Most", "Trust Personally", "Trust Strangers"], [1, 1, 1])
     html = sg.render_html()
     produces.write_text(html, encoding="utf-8")
@@ -69,11 +71,13 @@ def task_create_logit_table(
     script: Path = SRC / "final" / "make_tables.py",
     model_path: Path = BLD / "estimation_results" / "trust_most_logit.pickle",
     produces: Path = DOCUMENTS / "tables" / "logit_result.html",
-    show: list[str] = VARIABLES_TO_SHOW,
-    rename: dict[str, str] = VARIABLES_TO_RENAME,
+    covariate_order: list[str] = COVARIATE_ORDER,
+    covariate_rename: dict[str, str] = COVARIATE_RENAME,
 ) -> None:
     model = pd.read_pickle(model_path)
-    sg = make_stargazer([model], show=show, rename=rename)
+    sg = make_stargazer(
+        [model], covariate_order=covariate_order, covariate_rename=covariate_rename
+    )
     html = sg.render_html()
 
     produces.write_text(html, encoding="utf-8")

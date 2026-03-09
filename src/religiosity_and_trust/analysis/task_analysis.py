@@ -26,7 +26,7 @@ REGRESSION_FORMULAS: dict[str, str] = {
     "trust_strangers": f"trust_strangers_numerical ~ {RHS_REGRESSION}",
 }
 
-INDEPENDENT_VARIABLES: list[str] = [
+INDEPENDENT_VARIABLES_REGRESSION: list[str] = [
     "actively_religious",
     "currently_religious",
     "health",
@@ -54,7 +54,7 @@ INDEPENDENT_VARIABLES_RANDOM_FOREST: list[str] = [
 
 
 for model_name, formula in REGRESSION_FORMULAS.items():
-    subset_cols = [formula.split("~")[0].strip(), *INDEPENDENT_VARIABLES]
+    subset_cols = [formula.split("~")[0].strip(), *INDEPENDENT_VARIABLES_REGRESSION]
     produces = BLD / "estimation_results" / f"{model_name}_ols.pickle"
 
     @pytask.task(id=model_name + "_ols")
@@ -79,7 +79,7 @@ def task_fit_trust_most_logit(
     df = pd.read_pickle(data)
 
     formula = REGRESSION_FORMULAS["trust_most"]
-    subset_cols = [formula.split("~")[0].strip(), *INDEPENDENT_VARIABLES]
+    subset_cols = [formula.split("~")[0].strip(), *INDEPENDENT_VARIABLES_REGRESSION]
 
     results = fit_logit_model(df, formula, subset_cols=subset_cols)
     results.save(produces)
