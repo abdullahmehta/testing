@@ -37,3 +37,36 @@ def test_rf_model_better_than_baseline(rf_data):
     rf_mse = np.mean((predictions - rf_data["outcome"]) ** 2)
     baseline_mse = np.mean((rf_data["outcome"].mean() - rf_data["outcome"]) ** 2)
     assert rf_mse < baseline_mse
+
+
+def test_fit_rf_not_dataframe(rf_data: pd.DataFrame) -> None:
+    with pytest.raises(TypeError, match=r"Expected a DataFrame"):
+        fit_random_forest(rf_data.to_dict(), outcome="outcome", predictors=["x1", "x2"])
+
+
+def test_fit_rf_empty_dataframe() -> None:
+    empty = pd.DataFrame({"outcome": [], "x1": [], "x2": []})
+    with pytest.raises(ValueError, match=r"DataFrame is empty"):
+        fit_random_forest(empty, outcome="outcome", predictors=["x1", "x2"])
+
+
+def test_fit_rf_cols_not_in_data(rf_data: pd.DataFrame) -> None:
+    with pytest.raises(KeyError, match=r"Columns not found in DataFrame"):
+        fit_random_forest(rf_data, outcome="outcome", predictors=["nonexistent"])
+
+
+def test_fit_rf_all_rows_dropped(rf_data: pd.DataFrame) -> None:
+    rf_data["x1"] = np.nan
+    with pytest.raises(ValueError, match=r"No rows remain after dropping NaNs"):
+        fit_random_forest(rf_data, outcome="outcome", predictors=["x1", "x2"])
+
+
+def test_fit_rf_predictors_not_numeric(rf_data: pd.DataFrame) -> None:
+    rf_data["x1"] = "not_a_number"
+    with pytest.raises(TypeError, match=r"Predictor columns must be numeric"):
+        fit_random_forest(rf_data, outcome="outcome", predictors=["x1", "x2"])
+
+
+def test_fit_rf_outcome_in_predictors(rf_data: pd.DataFrame) -> None:
+    with pytest.raises(ValueError, match=r"should not be in predictors"):
+        fit_random_forest(rf_data, outcome="outcome", predictors=["x1", "outcome"])
