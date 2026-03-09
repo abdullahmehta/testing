@@ -3,8 +3,8 @@
 This study seeks to utilize data from the World Value Survey and Pew Research Center to
 investigate:
 
-1. The effect of individual religiosity on trust
-1. The heterogeniety in this effect between different types of trust:
+1. The effect of individual religiosity on trust.
+1. The heterogeniety in this effect on the following types of trust:
    - trusting most people
    - trusting strangers
    - trusting people you personally know.
@@ -17,35 +17,42 @@ investigate:
 This project utilizes data from the seventh wave of the World Value Survey, as well as data from the Pew Research
 Center. The steps to retrieve the data are as follows:
 
-1. For the WVS dataset, go to https://www.worldvaluessurvey.org/WVSDocumentationWV7.jsp
+1. Go to the [WVS website for wave 7](https://www.worldvaluessurvey.org/WVSDocumentationWV7.jsp)
 2. Under the heading of 'Statistical Data Files', download the file that reads "WVS
    Cross-National Wave 7 stata v6 0.zip"
-3. Place it in the `src/religiosity_and_trust/data` folder as a dta file, **not a zip
+3. Place it in the `src/religiosity_and_trust/data` folder as a .dta file titled ```wvs_data.dta```, **not a zip
    file.**
-4. Go to
-   https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/
-   and download the data from the link provided (alternatively: directly retrieve it
-   from this download link:
-   https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/Religious-Composition-2010-2020-dataset.zip)
+4. Go to this [website](https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/) belonging to Pew Research
+   and download the data from the link provided (alternatively, directly retrieve it
+   from this [download link](https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/Religious-Composition-2010-2020-dataset.zip))
+   
 5. Place the file that reads 'Religious Composition 2010-2020 (rounded counts).csv' in
-   the `src/religiosity_and_trust/data` folder as a .csv file, **not a zip file**
+   the `src/religiosity_and_trust/data` folder as a .csv file titled ```pew_data.csv```, **not a zip file**
 
+## Preparing your machine
+This project requires the following programs:
+1. The [pixi](https://pixi.prefix.dev/latest/#installation) package manager.
+2. A modern LateX distribution (such as [Tex Live](https://tug.org/texlive/), [MikTex](https://miktex.org/), or [MacTex](https://tug.org/mactex/)).
+3. [Git](https://git-scm.com/install/).
 
-## Building the Project
+## Cloning the repository
 
 Owing to the large file of the WVS dataset, Git LFS must be installed before cloning this project. First download and install the extension by going to https://git-lfs.com/. Then, run the following:
 
 ```
-$git intall lfs
+$ git lfs install
 ```
 
-Now you may clone this repository (https://github.com/iame-uni-bonn/final-project-abdullahmehta). The `src/religiosity_and_trust` folder contains all the
+Now you may clone this [repository](https://github.com/iame-uni-bonn/final-project-abdullahmehta). 
+
+## Building the projecet
+The `src/religiosity_and_trust` folder contains all the
 files necessary to produce the cleaned data files, estimation models, tables and graphs
 that result from this project. The python scripts that handle these tasks are all
 prefixed by `task_`, and are executed by running the following code:
 
 ```
-$pytask
+$pixi run pytask
 ```
 
 Furthermore, this project contains test scripts to check for the functionality of the
@@ -54,7 +61,7 @@ the `tests` folder, and are identified by their `test_` prefix. To run these tes
 execute:
 
 ```
-$pytest
+$pixi run pytest
 ```
 
 ## Project Structure
@@ -76,11 +83,9 @@ src/
     └── plot_figures.py
 ```
 
-The output estimation results and models are found in the
-`FINAL-PROJECT-ABDULLAHMEHTA/bld` folder, are not present in the remote repository. The
-output graphs and tables can be found in the `FINAL-PROJECT-ABDULLAHMEHTA/Documents`
-folder. These are utilized to make the final pdf output of this project, titled
-`paper.pdf`.
+The estimation results and models are produced in the
+`/bld` folder, while the graphs and tables are produced in the `/Documents`
+folder. None of these outputs are part of the remote repository. The graphs and tables are utilized to make the final pdf paper of this project through the ```task_documents.py``` script found within the aforementioned ```/Documents``` folder. 
 
 ## Details of Cleaning Process
 
@@ -92,19 +97,20 @@ The cleaning process consists of 3 python scripts:
    - Creates a variable for the square of one's age.
    - Handles those responses that are not valid for analysis.
    - Adds labels to categorical variables.
-   - Creates binary variables for religiosity based on responses.
+   - Creates 2 binary variables for religiosity based on responses: ```actively_religious``` and ```currently_religious```.
    - Creates numerical versions for all variables for machine learning.
    - Saves data in .pkl format.
 1. `cleaning_pew.py`
    - Only retains the relevant variables from the Pew dataset.
    - Renames columns.
    - Cleans country names for better mapping onto the WVS data.
-   - Converts string count data to integer values
+   - Converts string count data to integer values.
    - Adds a column that denotes the majority religion in each country.
 1. `merge.py`
-   - Merges the WVS with the Pew dataset using the countries in the WVS as the main
-     reference. All those countries in the Pew dataset that did not belong to the WVS
-     were dropped.
+   - Merges the WVS with the Pew dataset using the countries in the WVS as the main.
+     reference. 
+   -All those countries in the Pew dataset that are not found in the WVS
+     are dropped.
 
 ## Details of analysis
 
