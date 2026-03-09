@@ -91,6 +91,9 @@ def convert_majority_category(series: pd.Series):
     )
 
 
+# Error handling
+
+
 def _fail_if_series_not_string(series: pd.Series):
     """Checks if a series is of string dtype and raises an error if not."""
     if not pd.api.types.is_string_dtype(series):
