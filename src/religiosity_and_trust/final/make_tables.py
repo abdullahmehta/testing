@@ -46,18 +46,18 @@ def _fail_if_not_regression_result(models):
             raise TypeError(error_msg)
 
 
-def _fail_if_show_not_in_models(models, show):
-    """Raise KeyError if any variable in show is not found in any model's parameters."""
+def _fail_if_show_not_in_models(models, covariate_order):
+    """Raise KeyError if any variable is not found in any model's parameters."""
     all_params = set().union(*[set(model.params.index) for model in models])
-    missing = [var for var in show if var not in all_params]
+    missing = [var for var in covariate_order if var not in all_params]
     if missing:
-        error_msg = f"Variables in 'show' not found in any model: {missing}"
+        error_msg = f"Variables in 'covariate_order' not found in models: {missing}"
         raise KeyError(error_msg)
 
 
-def _fail_if_rename_keys_not_in_show(show, rename):
-    """Raise KeyError if any rename key is not present in show."""
-    missing = [key for key in rename if key not in show]
+def _fail_if_rename_keys_not_in_show(covariate_order, covariate_rename):
+    """Raise KeyError if any rename key is not present in covariate_order."""
+    missing = [key for key in covariate_rename if key not in covariate_order]
     if missing:
-        error_msg = f"Rename keys not found in 'show': {missing}"
+        error_msg = f"Rename keys not found in 'covariate_order': {missing}"
         raise KeyError(error_msg)
