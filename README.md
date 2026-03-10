@@ -66,7 +66,7 @@ The python scripts that handle these tasks are all prefixed by `task_`, and are 
 by running the following code:
 
 ```
-$pixi run pytask
+$ pixi run pytask
 ```
 
 Furthermore, this project contains test scripts to check for the functionality of the
@@ -75,7 +75,7 @@ the `tests` folder, and are identified by their `test_` prefix. To run these tes
 execute:
 
 ```
-$pixi run pytest
+$ pixi run pytest
 ```
 
 ## Project Structure
@@ -97,11 +97,11 @@ src/
     └── plot_figures.py
 ```
 
-The estimation results and models are produced in the `/bld` folder, while the graphs
-and tables are produced in the `/Documents` folder. None of these outputs are part of
-the remote repository. The graphs and tables are utilized to make the final pdf paper of
-this project through the `task_documents.py` script found within the aforementioned
-`/Documents` folder.
+The estimation results and models are produced in a `/bld` folder, which is not apart of
+the remote repository. The graphs and tables are produced in the `/Documents` folder.
+but are not contained in the remote repository. The graphs and tables are utilized to
+make the final pdf paper of this project through the `task_documents.py` script found
+within the aforementioned `/Documents` folder.
 
 ## Details of Cleaning Process
 
