@@ -29,7 +29,9 @@ def test_make_stargazer_not_regression_result(ols_model) -> None:
 
 
 def test_make_stargazer_show_not_in_models(ols_model) -> None:
-    with pytest.raises(KeyError, match=r"Variables in 'covariate_order' not found in models"):
+    with pytest.raises(
+        KeyError, match=r"Variables in 'covariate_order' not found in models"
+    ):
         make_stargazer(
             models=[ols_model],
             covariate_order=["nonexistent"],
