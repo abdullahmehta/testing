@@ -55,8 +55,17 @@ Then, run the following:
 $ git lfs install
 ```
 
-Now you may clone this
-[repository](https://github.com/iame-uni-bonn/final-project-abdullahmehta).
+Then clone the
+[repository](https://github.com/iame-uni-bonn/final-project-abdullahmehta) by running:
+```
+$ git clone <repo-url>
+ ```
+ After cloning, run the following command:
+
+```
+$ git lfs pull
+```
+This will ensure that the large .dta files are pulled to your local machine.
 
 ## Building the projecet
 
